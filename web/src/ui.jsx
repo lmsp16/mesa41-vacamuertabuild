@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const CHIP = {
   alta: "bg-[#d4534a]/20 text-[#ffb0a8]",
   media: "bg-[#e2b340]/20 text-[#e2b340]",
@@ -6,10 +8,11 @@ const CHIP = {
 
 const CHIP_LABEL = { alta: "Alta", media: "Media", baja: "Baja" };
 
-export function Screen({ children }) {
+export function Screen({ children, footer }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 bg-[#14160f] px-5 py-8 text-[#f6f3ea]">
-      {children}
+    <main className="mx-auto flex h-dvh w-full max-w-md flex-col bg-[#14160f] text-[#f6f3ea]">
+      <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-5 py-8">{children}</div>
+      {footer ? <div className="shrink-0 border-t border-white/10 px-5 py-4">{footer}</div> : null}
     </main>
   );
 }
@@ -17,14 +20,15 @@ export function Screen({ children }) {
 export function BigButton({ children, onClick, disabled, tone, submit }) {
   const toneClass = tone === "gold" ? "bg-[#e2b340] text-[#14160f]" : "bg-[#23281a] text-[#f6f3ea]";
   return (
-    <button
+    <motion.button
       type={submit ? "submit" : "button"}
       disabled={disabled}
       onClick={onClick}
-      className={`min-h-14 w-full rounded-2xl px-4 text-lg font-semibold ${toneClass} disabled:opacity-40`}
+      whileTap={disabled ? undefined : { scale: 0.98 }}
+      className={`min-h-16 w-full rounded-2xl px-4 text-lg font-semibold ${toneClass} disabled:opacity-40`}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }
 

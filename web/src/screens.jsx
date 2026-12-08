@@ -48,20 +48,23 @@ export function Inicio({ loading, error, operarios, demo, onRetry, onElegir, onM
         }}
       >
         <label className="flex flex-col gap-2 text-sm">
-          Otra persona
+          Nombre
           <input
-            className="min-h-14 rounded-2xl bg-[#23281a] px-4 text-lg"
+            className="min-h-16 rounded-2xl bg-[#23281a] px-4 text-lg"
             value={nombre}
             onChange={(event) => setNombre(event.target.value)}
             placeholder="Nombre"
           />
         </label>
-        <input
-          className="min-h-14 rounded-2xl bg-[#23281a] px-4 text-lg"
-          value={empresa}
-          onChange={(event) => setEmpresa(event.target.value)}
-          placeholder="Contratista"
-        />
+        <label className="flex flex-col gap-2 text-sm">
+          Contratista
+          <input
+            className="min-h-16 rounded-2xl bg-[#23281a] px-4 text-lg"
+            value={empresa}
+            onChange={(event) => setEmpresa(event.target.value)}
+            placeholder="Contratista"
+          />
+        </label>
         <BigButton tone="gold" submit disabled={nombre.trim() === "" || empresa.trim() === ""}>
           Continuar
         </BigButton>
@@ -71,6 +74,29 @@ export function Inicio({ loading, error, operarios, demo, onRetry, onElegir, onM
       </a>
       <p className="text-sm text-[#f6f3ea]/55">Vaca Muerta Build</p>
     </Screen>
+  );
+}
+
+function TaskMark({ id }) {
+  const className = "h-12 w-12 shrink-0 rounded-2xl bg-[#14160f] p-2 text-[#e2b340]";
+  if (id === "trabajo-en-altura") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <path fill="none" stroke="currentColor" strokeWidth="1.8" d="M9 21V3M9 3h7M9 8h5M9 13h5M9 18h5" />
+      </svg>
+    );
+  }
+  if (id === "izaje-con-grua") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <path fill="none" stroke="currentColor" strokeWidth="1.8" d="M3 7h18M12 7v7M8 20h8M12 14v6" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path fill="none" stroke="currentColor" strokeWidth="1.8" d="M12 3c2 4 6 6 6 10a6 6 0 1 1-12 0c0-4 4-6 6-10z" />
+    </svg>
   );
 }
 
@@ -93,13 +119,18 @@ export function Tareas({ loading, error, tasks, onRetry, onElegir }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05 }}
             onClick={() => onElegir(task)}
-            className="min-h-24 rounded-2xl bg-[#23281a] px-4 py-4 text-left"
+            className="min-h-28 rounded-2xl bg-[#23281a] px-4 py-4 text-left"
           >
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-lg font-semibold">{task.titulo}</span>
-              <Chip criticidad={maxCriticidad(task.riesgos)} />
+            <div className="flex items-start gap-3">
+              <TaskMark id={task.id} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-lg font-semibold">{task.titulo}</span>
+                  <Chip criticidad={maxCriticidad(task.riesgos)} />
+                </div>
+                <p className="mt-2 text-sm text-[#f6f3ea]/75">{task.descripcion}</p>
+              </div>
             </div>
-            <p className="mt-2 text-sm text-[#f6f3ea]/75">{task.descripcion}</p>
           </motion.button>
         ))}
       </div>
@@ -107,17 +138,24 @@ export function Tareas({ loading, error, tasks, onRetry, onElegir }) {
   );
 }
 
-export function Riesgos({ tarea, loading, error, ready, onRetry, onReady, onBack }) {
+export function Riesgos({ tarea, loading, error, onReady, onBack }) {
   return (
-    <Screen>
-      <button type="button" className="min-h-12 text-left text-[#e2b340]" onClick={onBack}>
+    <Screen
+      footer={
+        <div className="flex flex-col gap-3">
+          {loading ? <p>Armando las preguntas…</p> : null}
+          {error ? <p className="text-[#ffb0a8]">{error}</p> : null}
+          <BigButton tone="gold" disabled={loading} onClick={onReady}>
+            Estoy listo
+          </BigButton>
+        </div>
+      }
+    >
+      <button type="button" className="min-h-12 text-left text-lg text-[#e2b340]" onClick={onBack}>
         Volver
       </button>
       <h2 className="text-3xl font-semibold">{tarea.titulo}</h2>
       <p>{tarea.descripcion}</p>
-      {loading ? <p>Armando las preguntas…</p> : null}
-      {error ? <p className="text-[#ffb0a8]">{error}</p> : null}
-      {error ? <BigButton onClick={onRetry}>Reintentar</BigButton> : null}
       <ul className="flex flex-col gap-3">
         {tarea.riesgos.map((riesgo) => (
           <li key={riesgo.id} className="rounded-2xl bg-[#23281a] p-4">
@@ -126,7 +164,8 @@ export function Riesgos({ tarea, loading, error, ready, onRetry, onReady, onBack
               <Chip criticidad={riesgo.criticidad} />
             </div>
             <p className="mt-2 text-sm text-[#f6f3ea]/75">{riesgo.descripcion}</p>
-            <ul className="mt-3 list-disc pl-5 text-sm">
+            <p className="mt-3 text-sm font-semibold">Controles</p>
+            <ul className="mt-2 list-disc pl-5 text-sm">
               {riesgo.controles.map((control) => (
                 <li key={control}>{control}</li>
               ))}
@@ -134,9 +173,6 @@ export function Riesgos({ tarea, loading, error, ready, onRetry, onReady, onBack
           </li>
         ))}
       </ul>
-      <BigButton tone="gold" disabled={!ready || loading || error !== ""} onClick={onReady}>
-        Estoy listo
-      </BigButton>
     </Screen>
   );
 }
@@ -144,12 +180,16 @@ export function Riesgos({ tarea, loading, error, ready, onRetry, onReady, onBack
 export function Quiz({ pregunta, index, total, durationMs, correccion, enviando, error, onAnswer, onNext }) {
   const [remainingMs, setRemainingMs] = useState(durationMs);
   const [selectedId, setSelectedId] = useState("");
+  const [locked, setLocked] = useState(false);
   const startedRef = useRef(0);
   const answeredRef = useRef(false);
   const intervalRef = useRef(0);
+  const pendingRef = useRef(null);
 
   useEffect(() => {
     answeredRef.current = false;
+    pendingRef.current = null;
+    setLocked(false);
     setSelectedId("");
     setRemainingMs(durationMs);
     startedRef.current = Date.now();
@@ -160,17 +200,24 @@ export function Quiz({ pregunta, index, total, durationMs, correccion, enviando,
           return;
         }
         answeredRef.current = true;
-        onAnswer({ opcion, ms: durationMs });
+        setLocked(true);
+        const payload = { opcion, ms: durationMs };
+        pendingRef.current = payload;
+        onAnswer(payload);
       },
     });
     intervalRef.current = window.setInterval(() => {
+      if (answeredRef.current) {
+        window.clearInterval(intervalRef.current);
+        return;
+      }
       const elapsed = Date.now() - startedRef.current;
       const decision = timer.advance(elapsed);
       setRemainingMs(timer.remainingMs());
       if (decision.submit) {
         window.clearInterval(intervalRef.current);
       }
-    }, 200);
+    }, 100);
     return () => window.clearInterval(intervalRef.current);
   }, [pregunta.id, durationMs, onAnswer]);
 
@@ -179,48 +226,69 @@ export function Quiz({ pregunta, index, total, durationMs, correccion, enviando,
       return;
     }
     answeredRef.current = true;
+    setLocked(true);
     window.clearInterval(intervalRef.current);
     setSelectedId(opcionId);
-    onAnswer({ opcion: opcionId, ms: Date.now() - startedRef.current });
+    const payload = { opcion: opcionId, ms: Date.now() - startedRef.current };
+    pendingRef.current = payload;
+    onAnswer(payload);
   }
 
+  const footer = (
+    <div className="flex flex-col gap-3">
+      {enviando ? <p>Enviando la respuesta…</p> : null}
+      {error && !correccion ? <p className="text-[#ffb0a8]">{error}</p> : null}
+      {error && !correccion ? (
+        <BigButton
+          tone="gold"
+          disabled={enviando}
+          onClick={() => {
+            if (pendingRef.current) {
+              onAnswer(pendingRef.current);
+            }
+          }}
+        >
+          Reintentar
+        </BigButton>
+      ) : null}
+      {correccion ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-lg font-semibold">{correccion.correcta ? "Bien" : "A repasar"}</p>
+          <p className="max-h-36 overflow-y-auto">{correccion.explicacion}</p>
+          <BigButton tone="gold" onClick={onNext}>
+            {correccion.completa ? "Ver resultado" : "Siguiente"}
+          </BigButton>
+        </div>
+      ) : null}
+    </div>
+  );
+
   return (
-    <Screen>
+    <Screen footer={enviando || error || correccion ? footer : null}>
       <div className="flex items-center justify-between">
         <p className="text-sm text-[#f6f3ea]/70">{`${index + 1} de ${total}`}</p>
         <TimerRing remainingMs={remainingMs} durationMs={durationMs} />
       </div>
       <h2 className="text-2xl font-semibold leading-snug">{pregunta.prompt}</h2>
-      {error ? <p className="text-[#ffb0a8]">{error}</p> : null}
       <div className="flex flex-col gap-3">
         {pregunta.opciones.map((opcion) => {
-          const isCorrect = correccion && opcion.id === correccion.opcionCorrectaId;
+          const marked = correccion !== null;
+          const isCorrect = marked && opcion.id === correccion.opcionCorrectaId;
           const isChosen = selectedId === opcion.id;
-          const mark = isCorrect ? "border-[#3d9a5f]" : isChosen ? "border-[#d4534a]" : "border-transparent";
+          const mark = isCorrect ? "border-[#3d9a5f]" : isChosen && marked ? "border-[#d4534a]" : "border-transparent";
           return (
             <button
               key={opcion.id}
               type="button"
-              disabled={enviando || correccion !== null}
+              disabled={locked || enviando || marked}
               onClick={() => choose(opcion.id)}
-              className={`min-h-16 rounded-2xl border-2 bg-[#23281a] px-4 text-left text-lg ${mark}`}
+              className={`min-h-20 rounded-2xl border-2 bg-[#23281a] px-4 text-left text-xl ${mark}`}
             >
               {opcion.texto}
             </button>
           );
         })}
       </div>
-      {correccion ? (
-        <div className="rounded-2xl bg-[#23281a] p-4">
-          <p className="text-lg font-semibold">{correccion.correcta ? "Bien" : "A repasar"}</p>
-          <p className="mt-2">{correccion.explicacion}</p>
-          <div className="mt-4">
-            <BigButton tone="gold" onClick={onNext}>
-              {correccion.completa ? "Ver resultado" : "Siguiente"}
-            </BigButton>
-          </div>
-        </div>
-      ) : null}
     </Screen>
   );
 }
@@ -236,6 +304,7 @@ export function Resultado({ loading, error, result, onRetry }) {
   return (
     <Screen>
       <h2 className="text-3xl font-semibold">Resultado</h2>
+      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#e2b340]">Puntaje</p>
       <motion.p
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -243,7 +312,7 @@ export function Resultado({ loading, error, result, onRetry }) {
       >
         {`${result.puntaje}%`}
       </motion.p>
-      <p className={`w-fit rounded-full px-4 py-2 text-lg font-semibold ${light.className}`}>{light.label}</p>
+      <p className={`w-fit rounded-full px-4 py-2 text-lg font-semibold ${light.className}`}>{`Semáforo ${light.label}`}</p>
       <p>La app recomienda. No bloquea el trabajo.</p>
       <div>
         <h3 className="text-xl font-semibold">Riesgos a repasar</h3>

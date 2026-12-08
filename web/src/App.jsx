@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGet, startQuiz, apiPost } from "./api.js";
 import { Inicio, Quiz, Reporte, Resultado, Riesgos, Tareas } from "./screens.jsx";
 
@@ -25,7 +25,6 @@ function Flujo() {
   const [quiz, setQuiz] = useState(null);
   const [quizLoading, setQuizLoading] = useState(false);
   const [quizError, setQuizError] = useState("");
-  const [quizAttempt, setQuizAttempt] = useState(0);
   const [index, setIndex] = useState(0);
   const [correccion, setCorreccion] = useState(null);
   const [answerError, setAnswerError] = useState("");
@@ -33,6 +32,8 @@ function Flujo() {
   const [result, setResult] = useState(null);
   const [resultLoading, setResultLoading] = useState(false);
   const [resultError, setResultError] = useState("");
+  const [resultAttempt, setResultAttempt] = useState(0);
+  const quizRequest = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -62,36 +63,35 @@ function Flujo() {
     };
   }, [attempt]);
 
-  useEffect(() => {
-    if (screen !== "riesgos" || !tarea) {
-      return undefined;
+  const beginQuiz = useCallback(async () => {
+    if (!tarea || quizLoading) {
+      return;
     }
-    let active = true;
+    const requestId = quizRequest.current + 1;
+    quizRequest.current = requestId;
     setQuiz(null);
     setQuizLoading(true);
     setQuizError("");
     setIndex(0);
     setCorreccion(null);
-    startQuiz({ operario, contratista, tareaId: tarea.id })
-      .then((data) => {
-        if (active) {
-          setQuiz(data);
-        }
-      })
-      .catch((error) => {
-        if (active) {
-          setQuizError(error.message);
-        }
-      })
-      .finally(() => {
-        if (active) {
-          setQuizLoading(false);
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [screen, tarea, operario, contratista, quizAttempt]);
+    setAnswerError("");
+    try {
+      const data = await startQuiz({ operario, contratista, tareaId: tarea.id });
+      if (quizRequest.current !== requestId) {
+        return;
+      }
+      setQuiz(data);
+      setScreen("quiz");
+    } catch (error) {
+      if (quizRequest.current === requestId) {
+        setQuizError(error.message);
+      }
+    } finally {
+      if (quizRequest.current === requestId) {
+        setQuizLoading(false);
+      }
+    }
+  }, [contratista, operario, quizLoading, tarea]);
 
   useEffect(() => {
     if (screen !== "resultado" || !quiz) {
@@ -119,7 +119,7 @@ function Flujo() {
     return () => {
       active = false;
     };
-  }, [screen, quiz]);
+  }, [screen, quiz, resultAttempt]);
 
   const submitAnswer = useCallback(
     async ({ opcion, ms }) => {
@@ -194,7 +194,11 @@ function Flujo() {
         tasks={tasks}
         onRetry={() => undefined}
         onElegir={(task) => {
+          quizRequest.current += 1;
           setTarea(task);
+          setQuiz(null);
+          setQuizError("");
+          setQuizLoading(false);
           setScreen("riesgos");
         }}
       />
@@ -207,14 +211,13 @@ function Flujo() {
         tarea={tarea}
         loading={quizLoading}
         error={quizError}
-        ready={quiz !== null}
-        onRetry={() => setQuizAttempt((value) => value + 1)}
-        onReady={() => {
-          setIndex(0);
-          setCorreccion(null);
-          setScreen("quiz");
+        onReady={beginQuiz}
+        onBack={() => {
+          quizRequest.current += 1;
+          setQuizLoading(false);
+          setQuizError("");
+          setScreen("tareas");
         }}
-        onBack={() => setScreen("tareas")}
       />
     );
   }
@@ -235,6 +238,9 @@ function Flujo() {
             return;
           }
           if (correccion.completa) {
+            setResult(null);
+            setResultError("");
+            setResultLoading(true);
             setScreen("resultado");
             return;
           }
@@ -251,7 +257,7 @@ function Flujo() {
       loading={resultLoading}
       error={resultError}
       result={result}
-      onRetry={() => setScreen("resultado")}
+      onRetry={() => setResultAttempt((value) => value + 1)}
     />
   );
 }
