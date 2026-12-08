@@ -1,0 +1,94 @@
+{
+  "id": "trabajo-en-altura",
+  "titulo": "Trabajo en altura en torre y pasarelas del pad",
+  "descripcion": "Tarea ficticia de ajuste en la torre de un equipo de pulling, en un pad de Vaca Muerta, por encima de los 2 m. Hay viento de cuenca, herramientas sueltas y una línea aérea del yacimiento cerca del mástil. El contenido es sintético y no describe una locación real.",
+  "pasos": [
+    "Charla pre-tarea en la locación y permiso de trabajo en altura firmado por el supervisor.",
+    "Revisar arnés, cabo de vida, absorbedor y el punto de anclaje antes de subir a la torre.",
+    "Delimitar la zona inferior del equipo para que nadie circule bajo la maniobra.",
+    "Subir por la escalera enganchado a la línea de vida vertical, sin soltarse al cambiar de pasarela.",
+    "Hacer el ajuste con las herramientas en el portaherramientas y bajar por el mismo camino."
+  ],
+  "riesgos": [
+    {
+      "id": "caida-distinto-nivel",
+      "nombre": "Caída de distinto nivel",
+      "descripcion": "Caída desde la torre, el mástil o la pasarela del equipo mientras el operario se desplaza o trabaja sin un anclaje continuo.",
+      "criticidad": "alta",
+      "controles": [
+        "Arnés de cuerpo completo con cabo de vida y absorbedor de energía.",
+        "Amarre continuo: no se suelta el cabo para cambiar de punto.",
+        "El anclaje es el que figura en el permiso, no una baranda, una manguera ni un caño de proceso.",
+        "Si el arnés o el absorbedor ya detuvieron una caída, salen de servicio."
+      ],
+      "recurso": {
+        "titulo": "El arnés y trabajo en altura (SRT)",
+        "url": "https://www.argentina.gob.ar/srt/museosrt/ppf/arnes-trabajo-altura"
+      }
+    },
+    {
+      "id": "caida-objetos",
+      "nombre": "Caída de objetos a la planchada",
+      "descripcion": "Llaves, cuplas u otras herramientas que caen desde la pasarela sobre la cuadrilla que está en la planchada del equipo.",
+      "criticidad": "alta",
+      "controles": [
+        "Portaherramientas o amarre de cada herramienta que se usa en altura.",
+        "Zona de exclusión abajo, marcada y respetada durante la maniobra.",
+        "Casco con barbiquejo en la torre y en la planchada.",
+        "No se dejan herramientas sueltas en la pasarela al bajar."
+      ],
+      "recurso": {
+        "titulo": "Riesgos tecnológicos: trabajo en altura y caída de objetos (SRT)",
+        "url": "http://publicaciones.srt.gob.ar/Publicaciones%20Ext/A261.pdf"
+      }
+    },
+    {
+      "id": "plataforma-inestable",
+      "nombre": "Plataforma o andamio inestable",
+      "descripcion": "Andamio o plataforma mal apoyados en el suelo irregular del pad, sin baranda o con tablones sueltos.",
+      "criticidad": "media",
+      "controles": [
+        "Inspección de zapatas, nivelación, barandas y accesos antes de subir.",
+        "No se sube si falta una baranda o si el apoyo se mueve.",
+        "No se improvisa nivelación con tablas sueltas ni con tachos.",
+        "El armado lo revisa quien esté a cargo de la tarea antes de habilitar el acceso."
+      ],
+      "recurso": {
+        "titulo": "Ficha SRT: trabajos con andamios modulares",
+        "url": "https://www.argentina.gob.ar/sites/default/files/ft_andamios_modulares_ama_actividad_electrica_web.pdf"
+      }
+    },
+    {
+      "id": "viento-pad",
+      "nombre": "Viento en el pad",
+      "descripcion": "Ráfagas típicas de la cuenca que desequilibran al operario en la torre o levantan lonas y chapas sueltas.",
+      "criticidad": "media",
+      "controles": [
+        "Se suspende el trabajo en altura si el viento supera el límite del procedimiento de la tarea.",
+        "Lonas, chapas y materiales livianos quedan amarrados antes de subir.",
+        "No se retira el absorbedor para moverse más rápido.",
+        "El supervisor de la locación confirma si la tarea sigue o se corta."
+      ],
+      "recurso": {
+        "titulo": "Ficha SRT: riesgos asociados al trabajo en altura",
+        "url": "https://www.argentina.gob.ar/sites/default/files/ft_infvias_altura_feb2024.pdf"
+      }
+    },
+    {
+      "id": "lineas-aereas",
+      "nombre": "Proximidad a líneas eléctricas aéreas",
+      "descripcion": "Contacto o acercamiento del mástil, de una varilla o de una herramienta larga a una línea aérea del yacimiento.",
+      "criticidad": "alta",
+      "controles": [
+        "Se respeta la distancia que fija el procedimiento. No se reemplaza por una estimación a ojo.",
+        "No se acercan elementos conductores a la línea sin permiso y sin señalero.",
+        "Si la distancia no se puede mantener, la tarea no arranca.",
+        "Ante un contacto, nadie toca el equipo ni el cable: se avisa y se espera la desenergización."
+      ],
+      "recurso": {
+        "titulo": "Guía técnica de prevención: riesgo eléctrico (SRT)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/02_guia_prevencion_riesgo_electrico_ok_.pdf"
+      }
+    }
+  ]
+}

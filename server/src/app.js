@@ -1,15 +1,136 @@
 import express from "express";
 import path from "node:path";
+import { readDemoConfig, readQuestionMs } from "./config.js";
+import { dataDir, loadContent } from "./content.js";
+import { httpError } from "./http.js";
+import { createQuizService } from "./quizService.js";
+import { buildReport, insightPayload } from "./report.js";
+import { answerRequestSchema, quizRequestSchema } from "./schemas.js";
+import { createStore } from "./store.js";
 
-export function createApp({ webDist }) {
+function parseBody(schema, body) {
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) {
+    throw httpError(400, "Datos inválidos.");
+  }
+  return parsed.data;
+}
+
+export function createApp({ webDist, content, llm, resultsPath, questionMs, demo, random }) {
   if (webDist === undefined) {
     throw new Error("webDist is required. Pass null when the server does not serve the web build.");
   }
 
+  const resolvedContent = content === undefined ? loadContent(dataDir) : content;
+  const resolvedQuestionMs = questionMs === undefined ? readQuestionMs(process.env) : questionMs;
+  const resolvedDemo = demo === undefined ? readDemoConfig(process.env) : demo;
+  const resolvedRandom = random === undefined ? Math.random : random;
+  const resolvedResultsPath = resultsPath === undefined ? path.join(dataDir, "results.json") : resultsPath;
+  const resolvedLlm = llm === undefined ? null : llm;
+  const store = createStore(resolvedResultsPath);
+  const quizzes = createQuizService({
+    content: resolvedContent,
+    llm: resolvedLlm,
+    store,
+    questionMs: resolvedQuestionMs,
+    random: resolvedRandom,
+  });
   const app = express();
+  app.use(express.json({ limit: "32kb" }));
 
   app.get("/api/health", (_req, res) => {
     res.status(200).json({ ok: true });
+  });
+
+  app.get("/api/config", (_req, res) => {
+    res.json({
+      questionMs: resolvedQuestionMs,
+      demo: resolvedDemo,
+    });
+  });
+
+  app.get("/api/operarios", (_req, res) => {
+    res.json({ operarios: resolvedContent.operarios });
+  });
+
+  app.get("/api/tasks", (_req, res) => {
+    res.status(200).json(resolvedContent.tasks);
+  });
+
+  app.get("/api/tasks/:id", (req, res) => {
+    const id = req.params.id;
+    if (typeof id !== "string") {
+      res.status(404).json({ error: "No existe un ATS con ese id." });
+      return;
+    }
+    const task = resolvedContent.tasks.find((item) => item.id === id);
+    if (!task) {
+      res.status(404).json({ error: "No existe un ATS con ese id." });
+      return;
+    }
+    res.status(200).json(task);
+  });
+
+  app.post("/api/quiz", async (req, res, next) => {
+    try {
+      const body = parseBody(quizRequestSchema, req.body);
+      res.status(200).json(await quizzes.start(body));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post("/api/answer", async (req, res, next) => {
+    try {
+      const raw = req.body ?? {};
+      const body = parseBody(answerRequestSchema, {
+        ...raw,
+        opcion: typeof raw.opcion === "string" ? raw.opcion : "",
+      });
+      res.status(200).json(await quizzes.answer(body));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get("/api/result/:quizId", async (req, res, next) => {
+    try {
+      res.status(200).json(await quizzes.result(req.params.quizId));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get("/api/report", async (req, res, next) => {
+    try {
+      const raw = req.query.contratista;
+      const contratista = typeof raw === "string" ? raw.trim() : "";
+      const live = await store.readResults();
+      const report = buildReport(
+        [...resolvedContent.seedResultados, ...live],
+        resolvedContent.tasks,
+        contratista,
+      );
+      const payload = insightPayload(report);
+      let insights = null;
+      let insightsError = null;
+      if (!resolvedLlm) {
+        insightsError = "La IA no está configurada.";
+      } else {
+        try {
+          insights = await resolvedLlm.writeReportInsights(payload);
+        } catch {
+          insightsError = "No se pudo redactar la recomendación.";
+        }
+      }
+      res.status(200).json({ ...report, insights, insightsError });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "No encontrado." });
   });
 
   if (webDist !== null) {
@@ -26,6 +147,23 @@ export function createApp({ webDist }) {
       res.sendFile(path.join(webDist, "index.html"));
     });
   }
+
+  app.use((error, _req, res, next) => {
+    if (res.headersSent) {
+      next(error);
+      return;
+    }
+    if (error.type === "entity.parse.failed") {
+      res.status(400).json({ error: "Datos inválidos." });
+      return;
+    }
+    const status = Number.isInteger(error.status) ? error.status : 500;
+    if (status >= 500) {
+      console.error(`http status=${status} error=${error.name}`);
+    }
+    const message = error.expose === true ? error.message : "Error interno.";
+    res.status(status).json({ error: message });
+  });
 
   return app;
 }

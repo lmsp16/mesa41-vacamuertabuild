@@ -1,0 +1,110 @@
+{
+  "id": "trabajo-en-caliente",
+  "titulo": "Trabajo en caliente en línea y boca de pozo",
+  "descripcion": "Tarea ficticia de corte y soldadura para reparar una brida en una línea de producción de un pozo de Vaca Muerta. Hay permiso de fuego, medición de atmósfera, bloqueo de energías y un vigía. El contenido es sintético y no corresponde a un pozo real.",
+  "pasos": [
+    "Abrir el permiso de trabajo en caliente y aislar la línea con bloqueo y etiquetado.",
+    "Drenar, despresurizar y ventear. Medir el LEL con explosímetro calibrado antes de encender.",
+    "Retirar hidrocarburos, trapos y combustibles del área. Cubrir con manta ignífuga lo que no se pueda sacar.",
+    "Dejar el extintor que corresponde a mano, el vigía de fuego en el puesto y el EPP de soldadura colocado.",
+    "Al terminar, el vigía permanece el tiempo que marca el permiso antes de cerrarlo."
+  ],
+  "riesgos": [
+    {
+      "id": "atmosfera-explosiva",
+      "nombre": "Atmósfera explosiva por hidrocarburos",
+      "descripcion": "El arco o el corte encienden vapores de hidrocarburo si el LEL en la brida o en el skid está fuera del rango del permiso.",
+      "criticidad": "alta",
+      "controles": [
+        "Medición con explosímetro calibrado y en servicio, en el punto de trabajo, justo antes de encender.",
+        "Si la lectura supera el límite del permiso, no se enciende: se ventila, se revisa el aislamiento y se vuelve a medir.",
+        "Oler la brida no reemplaza la medición.",
+        "Una medición hecha al inicio del turno no habilita toda la soldadura."
+      ],
+      "recurso": {
+        "titulo": "Ficha SRT: espacios confinados en la industria petrolera",
+        "url": "https://www.argentina.gob.ar/sites/default/files/ft_ec_petroleo_jun2022.pdf"
+      }
+    },
+    {
+      "id": "quemadura-proyeccion",
+      "nombre": "Quemadura y proyección de partículas",
+      "descripcion": "Quemadura por el arco, por escoria o por partículas incandescentes sobre el soldador y sobre quien mira la tarea sin protección.",
+      "criticidad": "alta",
+      "controles": [
+        "Careta con filtro acorde a la corriente, guantes de soldador, delantal o campera de cuero y polainas.",
+        "Pantalla para el resto de la cuadrilla. Los anteojos claros no sirven para mirar el arco.",
+        "Ropa de trabajo cerrada, sin remera ni puños sueltos.",
+        "Se retiran mecheros y encendedores de los bolsillos antes de empezar."
+      ],
+      "recurso": {
+        "titulo": "Videos SRT: buenas prácticas en soldadura eléctrica y quemaduras",
+        "url": "https://www.argentina.gob.ar/srt/capacitacionsrt/srtcapacita/videos"
+      }
+    },
+    {
+      "id": "incendio-residual",
+      "nombre": "Incendio por residuos y materiales combustibles",
+      "descripcion": "El fuego arranca en trapos con hidrocarburo, en el aislamiento de la línea o en combustible que quedó al lado del corte, incluso después de apagar el arco.",
+      "criticidad": "alta",
+      "controles": [
+        "Se retiran trapos, maderas y envases. Lo que no se puede sacar se cubre con manta ignífuga.",
+        "Extintor del tipo que corresponde, en el punto de trabajo y no en la camioneta.",
+        "El vigía controla el área durante la tarea y el tiempo posterior que fija el permiso.",
+        "Se revisa el otro lado de la pared o del skid, donde pueden caer partículas."
+      ],
+      "recurso": {
+        "titulo": "Guía técnica de prevención: incendios y plan de evacuación (SRT)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/01_guia_prevencion_de_incendios_ok.pdf"
+      }
+    },
+    {
+      "id": "energia-no-aislada",
+      "nombre": "Línea con energía o presión no aislada",
+      "descripcion": "Retorno de presión, de fluido o de energía porque la válvula solo se cerró de palabra, sin candado ni tarjeta.",
+      "criticidad": "alta",
+      "controles": [
+        "La línea se drena, se despresuriza y se bloquea antes del corte.",
+        "Candado y tarjeta a nombre de quien hace el trabajo en caliente.",
+        "Cerrar la válvula y pedir que nadie la abra no alcanza como aislamiento.",
+        "No se suelda una línea que sigue en presión, aunque sea baja, para no parar la producción."
+      ],
+      "recurso": {
+        "titulo": "Ficha SRT: sistema de bloqueo",
+        "url": "https://www.argentina.gob.ar/sites/default/files/ft_sistema_de_bloqueo_ago2021.pdf"
+      }
+    },
+    {
+      "id": "humos-soldadura",
+      "nombre": "Humos de soldadura en recinto semicerrado",
+      "descripcion": "Inhalación de humos del arco dentro de un skid o un recinto con poca ventilación, aunque afuera haya viento de cuenca.",
+      "criticidad": "media",
+      "controles": [
+        "Ventilación o extracción del humo antes de seguir soldando adentro.",
+        "Protección respiratoria la que indique higiene y seguridad para esa tarea.",
+        "No se usa como control aguantar la respiración.",
+        "Si el humo no sale del recinto, se corta y se mejora la ventilación."
+      ],
+      "recurso": {
+        "titulo": "Consideraciones prácticas de prevención en obra: soldadura, corte y gases (SRT)",
+        "url": "http://publicaciones.srt.gob.ar/Publicaciones%20Ext/A165.pdf"
+      }
+    },
+    {
+      "id": "permiso-y-vigia",
+      "nombre": "Permiso de fuego vencido o sin vigía",
+      "descripcion": "Se sigue soldando cuando el permiso de fuego ya venció o cuando el vigía dejó el puesto.",
+      "criticidad": "media",
+      "controles": [
+        "Sin permiso de fuego vigente no hay trabajo en caliente.",
+        "El vigía permanece en el puesto durante el arco y el tiempo de vigilancia posterior.",
+        "El soldador no hace de vigía al mismo tiempo.",
+        "Si el vigía se retira o el permiso vence, se apaga y se espera a reponer la condición."
+      ],
+      "recurso": {
+        "titulo": "Guía técnica de prevención: incendios y plan de evacuación (SRT)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/01_guia_prevencion_de_incendios_ok.pdf"
+      }
+    }
+  ]
+}

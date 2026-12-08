@@ -1,0 +1,110 @@
+{
+  "id": "izaje-con-grua",
+  "titulo": "Izaje con grúa móvil en locación",
+  "descripcion": "Maniobra ficticia de izaje de una pieza del set de fractura con grúa móvil, en un pad de la cuenca neuquina. Intervienen el operador de grúa, el enganchador y el señalero. El suelo del pad puede estar blando y hay líneas aéreas en el borde de la locación. El contenido es sintético.",
+  "pasos": [
+    "Permiso de izaje, lectura de la tabla de carga y revisión de las placas de apoyo sobre el pad.",
+    "Inspeccionar eslingas, grilletes, gancho con traba y la identificación de capacidad.",
+    "Charla entre operador, enganchador y señalero: señales de mano y canal de radio.",
+    "Delimitar el radio de giro y dejar la zona bajo la carga libre de personas.",
+    "Izar, orientar y apoyar la pieza. Recién ahí, con la carga estable y sin tensión, se suelta el aparejo."
+  ],
+  "riesgos": [
+    {
+      "id": "caida-carga",
+      "nombre": "Caída de la carga",
+      "descripcion": "La pieza se suelta en el aire por un eslingado mal hecho, un gancho con la traba abierta o por soltar el aparejo antes de apoyar.",
+      "criticidad": "alta",
+      "controles": [
+        "Eslingado según el peso, el centro de gravedad y el ángulo de los ramales.",
+        "Traba del gancho cerrada antes de que la carga despegue.",
+        "El aparejo se suelta solo con la pieza apoyada, estable y sin tensión en las eslingas.",
+        "Nadie acompaña la carga caminando debajo de ella."
+      ],
+      "recurso": {
+        "titulo": "Ficha SRT: puesto enganchador en la industria petrolera",
+        "url": "https://www.argentina.gob.ar/sites/default/files/ft_enganchador_mod_ene_2025.pdf"
+      }
+    },
+    {
+      "id": "persona-en-radio",
+      "nombre": "Persona en el radio de giro o bajo la carga",
+      "descripcion": "Aplastamiento de un operario que cruza la planchada bajo la carga o entra al radio de giro de la grúa.",
+      "criticidad": "alta",
+      "controles": [
+        "Zona bajo la carga y radio de giro vallados mientras dura el izaje.",
+        "Prohibido pasar por debajo aunque la pieza ya esté alta.",
+        "El enganchador guía con una cuerda o desde afuera, no con el cuerpo bajo la carga.",
+        "Si alguien entra a la zona, se corta la maniobra."
+      ],
+      "recurso": {
+        "titulo": "Ficha SRT: atrapamiento",
+        "url": "https://www.argentina.gob.ar/sites/default/files/ft_atrapamiento_ago2021.pdf"
+      }
+    },
+    {
+      "id": "aparejo-danado",
+      "nombre": "Aparejo dañado o fuera de inspección",
+      "descripcion": "Eslinga cortada, grillete sin perno o accesorio de izaje sin identificación ni inspección vigente.",
+      "criticidad": "alta",
+      "controles": [
+        "Inspección visual de eslingas, grilletes y ganchos antes de cada maniobra.",
+        "Un corte, un perno faltante o una costura abierta sacan el elemento de servicio.",
+        "No se reemplaza un perno de grillete con un bulón de la caja de herramientas.",
+        "Sin chapa o marca de capacidad legible, el accesorio no se usa."
+      ],
+      "recurso": {
+        "titulo": "Inspección de equipos de izaje y accesorios (CNEA)",
+        "url": "https://www.argentina.gob.ar/cnea/cac/gestion-de-la-calidad/inspeccion-de-equipos-de-izaje"
+      }
+    },
+    {
+      "id": "vuelco-grua",
+      "nombre": "Vuelco de la grúa",
+      "descripcion": "La grúa pierde estabilidad por suelo blando del pad, por viento, por falta de placas o por un radio y una carga que no cierran con la tabla.",
+      "criticidad": "alta",
+      "controles": [
+        "Placas de apoyo en todas las patas, sobre suelo que soporte la maniobra.",
+        "La tabla de carga manda: si el radio o el peso no cierran, no se iza.",
+        "Se suspende si el viento supera el límite del equipo o del procedimiento.",
+        "No se anula el limitador ni se saca una placa para ganar radio."
+      ],
+      "recurso": {
+        "titulo": "Decreto 249/2007: higiene y seguridad minera, equipos de izar y grúas móviles",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-249-2007-126637/actualizacion"
+      }
+    },
+    {
+      "id": "pluma-linea-electrica",
+      "nombre": "Pluma próxima a una línea eléctrica",
+      "descripcion": "La pluma o el cable de la grúa entran a la zona de una línea aérea del yacimiento durante el giro.",
+      "criticidad": "alta",
+      "controles": [
+        "Procedimiento escrito para izaje cerca de líneas, conocido por operador y señalero.",
+        "Si la pluma no puede completar el giro fuera de la distancia del procedimiento, la maniobra no se hace así.",
+        "Señalero dedicado a la línea, además de la seña de la carga.",
+        "Ante un contacto, no se toca la grúa ni el cable y se da aviso para desenergizar."
+      ],
+      "recurso": {
+        "titulo": "Guía técnica de prevención: riesgo eléctrico (SRT)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/02_guia_prevencion_riesgo_electrico_ok_.pdf"
+      }
+    },
+    {
+      "id": "comunicacion-senalero",
+      "nombre": "Pérdida de comunicación con el señalero",
+      "descripcion": "El operador no ve al señalero o la radio del pad no responde, y la grúa sigue moviéndose sin una orden clara.",
+      "criticidad": "media",
+      "controles": [
+        "Un solo señalero visible, con señales acordadas en la charla de la maniobra.",
+        "Prueba de radio antes de despegar la carga.",
+        "Si se pierde la visión o la radio, la grúa se detiene hasta recuperar la señal.",
+        "Los gritos de la cuadrilla no reemplazan al señalero."
+      ],
+      "recurso": {
+        "titulo": "Guía técnica de prevención: señalización (SRT)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/05_guia_senalizacion_ok.pdf"
+      }
+    }
+  ]
+}

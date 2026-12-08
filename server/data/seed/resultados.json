@@ -1,0 +1,1694 @@
+[
+  {
+    "quizId": "seed-op-01-trabajo-en-altura",
+    "operario": "Mateo Alvarez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T12:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-01-izaje-con-grua",
+    "operario": "Mateo Alvarez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T13:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-01-trabajo-en-caliente",
+    "operario": "Mateo Alvarez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T14:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-02-trabajo-en-altura",
+    "operario": "Sofia Benitez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T15:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-02-izaje-con-grua",
+    "operario": "Sofia Benitez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T16:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-02-trabajo-en-caliente",
+    "operario": "Sofia Benitez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T17:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-03-trabajo-en-altura",
+    "operario": "Bruno Castillo",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T18:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-03-izaje-con-grua",
+    "operario": "Bruno Castillo",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T19:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-03-trabajo-en-caliente",
+    "operario": "Bruno Castillo",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T20:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-04-trabajo-en-altura",
+    "operario": "Lucia Dominguez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T21:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-04-izaje-con-grua",
+    "operario": "Lucia Dominguez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T22:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-04-trabajo-en-caliente",
+    "operario": "Lucia Dominguez",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-01T23:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-05-trabajo-en-altura",
+    "operario": "Thiago Escobar",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 60,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T00:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-05-izaje-con-grua",
+    "operario": "Thiago Escobar",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T01:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-05-trabajo-en-caliente",
+    "operario": "Thiago Escobar",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T02:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-06-trabajo-en-altura",
+    "operario": "Valentina Ferreyra",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 60,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T03:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-06-izaje-con-grua",
+    "operario": "Valentina Ferreyra",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T04:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-06-trabajo-en-caliente",
+    "operario": "Valentina Ferreyra",
+    "contratista": "Andes Servicios Petroleros",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T05:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-07-trabajo-en-altura",
+    "operario": "Joaquin Godoy",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 60,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T06:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-07-izaje-con-grua",
+    "operario": "Joaquin Godoy",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T07:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-07-trabajo-en-caliente",
+    "operario": "Joaquin Godoy",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T08:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-08-trabajo-en-altura",
+    "operario": "Camila Herrera",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 60,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T09:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-08-izaje-con-grua",
+    "operario": "Camila Herrera",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T10:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-08-trabajo-en-caliente",
+    "operario": "Camila Herrera",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T11:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-09-trabajo-en-altura",
+    "operario": "Facundo Ibarra",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 60,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T12:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-09-izaje-con-grua",
+    "operario": "Facundo Ibarra",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T13:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-09-trabajo-en-caliente",
+    "operario": "Facundo Ibarra",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T14:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-10-trabajo-en-altura",
+    "operario": "Martina Juarez",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 60,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T15:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-10-izaje-con-grua",
+    "operario": "Martina Juarez",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T16:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-10-trabajo-en-caliente",
+    "operario": "Martina Juarez",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 100,
+    "semaforo": "verde",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T17:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-11-trabajo-en-altura",
+    "operario": "Nicolas Luna",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 20,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T18:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-11-izaje-con-grua",
+    "operario": "Nicolas Luna",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T19:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-11-trabajo-en-caliente",
+    "operario": "Nicolas Luna",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T20:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-12-trabajo-en-altura",
+    "operario": "Abril Molina",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-altura",
+    "puntaje": 20,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-distinto-nivel",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "caida-objetos",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "plataforma-inestable",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "viento-pad",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "lineas-aereas",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T21:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-12-izaje-con-grua",
+    "operario": "Abril Molina",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "izaje-con-grua",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "caida-carga",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "persona-en-radio",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "aparejo-danado",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "vuelco-grua",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "pluma-linea-electrica",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "comunicacion-senalero",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T22:00:00.000Z"
+  },
+  {
+    "quizId": "seed-op-12-trabajo-en-caliente",
+    "operario": "Abril Molina",
+    "contratista": "Patagonia Montajes",
+    "tareaId": "trabajo-en-caliente",
+    "puntaje": 83,
+    "semaforo": "rojo",
+    "porRiesgo": [
+      {
+        "riesgoId": "atmosfera-explosiva",
+        "aciertos": 0,
+        "total": 1,
+        "fallado": true
+      },
+      {
+        "riesgoId": "quemadura-proyeccion",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "incendio-residual",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "energia-no-aislada",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "humos-soldadura",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      },
+      {
+        "riesgoId": "permiso-y-vigia",
+        "aciertos": 1,
+        "total": 1,
+        "fallado": false
+      }
+    ],
+    "feedback": null,
+    "feedbackError": null,
+    "creado": "2026-11-02T23:00:00.000Z"
+  }
+]

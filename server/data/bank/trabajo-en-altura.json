@@ -1,0 +1,173 @@
+[
+  {
+    "id": "alt-01",
+    "riesgoId": "caida-distinto-nivel",
+    "enunciado": "Vas a pasar de la escalera de la torre a la pasarela. ¿Cuándo podés soltar el cabo de vida?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Nunca en el trayecto: el amarre tiene que ser continuo, también al cambiar de punto.",
+        "correcta": true
+      },
+      {
+        "id": "b",
+        "texto": "Mientras cruzás, si la baranda está entera y un compañero mira desde la planchada.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Solo hace falta engancharse al llegar al lugar del ajuste.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "En la torre el amarre es continuo. Soltar el cabo para cambiar de pasarela es el momento en el que la caída de distinto nivel queda sin control."
+  },
+  {
+    "id": "alt-02",
+    "riesgoId": "caida-distinto-nivel",
+    "enunciado": "El absorbedor del cabo se desplegó en una retención. ¿Qué se hace con ese equipo?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Se lo deja en el galpón de la locación por si otro turno lo necesita.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Sale de servicio. No vuelve a la torre ni se le pasa a otro operario.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Se pliega a mano y se sigue, si la cinta no está cortada.",
+        "correcta": false
+      },
+      {
+        "id": "d",
+        "texto": "Se usa solo para bajar, y después se anota en el permiso.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Un absorbedor que ya trabajó no vuelve a ofrecer la misma detención. El equipo se retira de servicio."
+  },
+  {
+    "id": "alt-03",
+    "riesgoId": "caida-objetos",
+    "enunciado": "Terminaste el ajuste en la pasarela y te queda una llave en la mano. ¿Dónde va?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Se la tirás al ayudante de la planchada para no bajar con peso.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "La dejás en el piso de la pasarela si no hay viento.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Al portaherramientas o amarrada, y abajo sigue la zona de exclusión hasta que no quede nada suelto.",
+        "correcta": true
+      }
+    ],
+    "explicacion": "Una llave que cae de la torre llega a la planchada con energía de sobra. La herramienta va asegurada y nadie trabaja debajo."
+  },
+  {
+    "id": "alt-04",
+    "riesgoId": "plataforma-inestable",
+    "enunciado": "El andamio del pad está desnivelado y le falta una baranda. El arnés está a mano. ¿Qué corresponde?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "No subir. Se avisa al supervisor y se corrige el apoyo y la baranda antes de la tarea.",
+        "correcta": true
+      },
+      {
+        "id": "b",
+        "texto": "Subir con arnés: el cabo reemplaza la baranda que falta.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Calzar una tabla suelta bajo la pata y seguir, para no demorar el equipo.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El arnés no convierte en segura una plataforma mal armada. Si falta baranda o el apoyo se mueve, la tarea en altura no arranca."
+  },
+  {
+    "id": "alt-05",
+    "riesgoId": "viento-pad",
+    "enunciado": "En el pad hay ráfagas que levantan una lona al lado de la torre y el procedimiento ya marcó el límite de viento. ¿Qué hacés?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Seguís en la pasarela: el arnés alcanza para el viento de la cuenca.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Sacás el absorbedor para bajar más rápido antes de la próxima ráfaga.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Cortás el trabajo en altura, amarrás lo que pueda volarse y esperás la decisión del supervisor.",
+        "correcta": true
+      }
+    ],
+    "explicacion": "Pasado el límite del procedimiento, el viento es motivo para suspender. Sacar el absorbedor deja la caída sin el control que la tarea pide."
+  },
+  {
+    "id": "alt-06",
+    "riesgoId": "lineas-aereas",
+    "enunciado": "Hay que acercar una varilla metálica y el mástil queda del lado de la línea aérea del yacimiento. ¿Qué condición habilita la tarea?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Que el cable se vea forrado: entonces se puede apoyar la varilla.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Que se mantenga la distancia del procedimiento, con permiso y señalero. Si no entra, no se hace.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Que un compañero mire para arriba mientras vos estimás la distancia a ojo.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La distancia la fija el procedimiento, no el ojo ni el aspecto del cable. Si no se puede mantener, la tarea no arranca."
+  },
+  {
+    "id": "alt-07",
+    "riesgoId": "lineas-aereas",
+    "enunciado": "Una herramienta larga tocó la línea aérea y el equipo quedó en contacto. ¿Cuál es la primera acción de quien está abajo?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Correr a separar la herramienta con las manos para liberar al compañero.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Subir a la torre a desenganchar el cabo, que puede estar haciendo de conductor.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "No tocar el equipo ni el cable, alejar a la cuadrilla y avisar para que desenergicen.",
+        "correcta": true
+      },
+      {
+        "id": "d",
+        "texto": "Bajar la varilla con otra barra metálica desde la planchada.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El equipo y el cable pueden estar energizados. Tocarlos, o tocarlos con otra pieza metálica, traslada el contacto a quien ayuda."
+  }
+]

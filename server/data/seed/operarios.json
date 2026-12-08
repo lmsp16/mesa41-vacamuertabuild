@@ -1,0 +1,74 @@
+[
+  {
+    "id": "op-01",
+    "nombre": "Mateo Alvarez",
+    "contratista": "Andes Servicios Petroleros",
+    "ingreso": "2022-04-12"
+  },
+  {
+    "id": "op-02",
+    "nombre": "Sofia Benitez",
+    "contratista": "Andes Servicios Petroleros",
+    "ingreso": "2021-11-03"
+  },
+  {
+    "id": "op-03",
+    "nombre": "Bruno Castillo",
+    "contratista": "Andes Servicios Petroleros",
+    "ingreso": "2023-02-18"
+  },
+  {
+    "id": "op-04",
+    "nombre": "Lucia Dominguez",
+    "contratista": "Andes Servicios Petroleros",
+    "ingreso": "2023-08-01"
+  },
+  {
+    "id": "op-05",
+    "nombre": "Thiago Escobar",
+    "contratista": "Andes Servicios Petroleros",
+    "ingreso": "2026-09-15"
+  },
+  {
+    "id": "op-06",
+    "nombre": "Valentina Ferreyra",
+    "contratista": "Andes Servicios Petroleros",
+    "ingreso": "2026-10-02"
+  },
+  {
+    "id": "op-07",
+    "nombre": "Joaquin Godoy",
+    "contratista": "Patagonia Montajes",
+    "ingreso": "2020-06-20"
+  },
+  {
+    "id": "op-08",
+    "nombre": "Camila Herrera",
+    "contratista": "Patagonia Montajes",
+    "ingreso": "2022-01-09"
+  },
+  {
+    "id": "op-09",
+    "nombre": "Facundo Ibarra",
+    "contratista": "Patagonia Montajes",
+    "ingreso": "2024-05-11"
+  },
+  {
+    "id": "op-10",
+    "nombre": "Martina Juarez",
+    "contratista": "Patagonia Montajes",
+    "ingreso": "2024-12-01"
+  },
+  {
+    "id": "op-11",
+    "nombre": "Nicolas Luna",
+    "contratista": "Patagonia Montajes",
+    "ingreso": "2026-08-19"
+  },
+  {
+    "id": "op-12",
+    "nombre": "Abril Molina",
+    "contratista": "Patagonia Montajes",
+    "ingreso": "2026-11-03"
+  }
+]

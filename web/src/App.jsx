@@ -1,0 +1,265 @@
+import { useCallback, useEffect, useState } from "react";
+import { apiGet, startQuiz, apiPost } from "./api.js";
+import { Inicio, Quiz, Reporte, Resultado, Riesgos, Tareas } from "./screens.jsx";
+
+function readQuery() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    operario: params.get("operario") ?? "",
+    contratista: params.get("contratista") ?? "",
+    tareaId: params.get("tarea") ?? "",
+  };
+}
+
+function Flujo() {
+  const [bootLoading, setBootLoading] = useState(true);
+  const [bootError, setBootError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [config, setConfig] = useState(null);
+  const [operarios, setOperarios] = useState([]);
+  const [tasks, setTasks] = useState([]);
+  const [screen, setScreen] = useState("inicio");
+  const [operario, setOperario] = useState("");
+  const [contratista, setContratista] = useState("");
+  const [tarea, setTarea] = useState(null);
+  const [quiz, setQuiz] = useState(null);
+  const [quizLoading, setQuizLoading] = useState(false);
+  const [quizError, setQuizError] = useState("");
+  const [quizAttempt, setQuizAttempt] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [correccion, setCorreccion] = useState(null);
+  const [answerError, setAnswerError] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [result, setResult] = useState(null);
+  const [resultLoading, setResultLoading] = useState(false);
+  const [resultError, setResultError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    setBootLoading(true);
+    Promise.all([apiGet("/api/config"), apiGet("/api/operarios"), apiGet("/api/tasks")])
+      .then(([nextConfig, nextOperarios, nextTasks]) => {
+        if (!active) {
+          return;
+        }
+        setConfig(nextConfig);
+        setOperarios(nextOperarios.operarios);
+        setTasks(Array.isArray(nextTasks) ? nextTasks : nextTasks.tasks);
+        setBootError("");
+      })
+      .catch((error) => {
+        if (active) {
+          setBootError(error.message);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setBootLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+
+  useEffect(() => {
+    if (screen !== "riesgos" || !tarea) {
+      return undefined;
+    }
+    let active = true;
+    setQuiz(null);
+    setQuizLoading(true);
+    setQuizError("");
+    setIndex(0);
+    setCorreccion(null);
+    startQuiz({ operario, contratista, tareaId: tarea.id })
+      .then((data) => {
+        if (active) {
+          setQuiz(data);
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          setQuizError(error.message);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setQuizLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [screen, tarea, operario, contratista, quizAttempt]);
+
+  useEffect(() => {
+    if (screen !== "resultado" || !quiz) {
+      return undefined;
+    }
+    let active = true;
+    setResultLoading(true);
+    setResultError("");
+    apiGet(`/api/result/${quiz.quizId}`)
+      .then((data) => {
+        if (active) {
+          setResult(data);
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          setResultError(error.message);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setResultLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [screen, quiz]);
+
+  const submitAnswer = useCallback(
+    async ({ opcion, ms }) => {
+      if (!quiz) {
+        return;
+      }
+      const pregunta = quiz.questions[index];
+      setEnviando(true);
+      setAnswerError("");
+      try {
+        const data = await apiPost("/api/answer", {
+          quizId: quiz.quizId,
+          preguntaId: pregunta.id,
+          opcion,
+          ms,
+        });
+        setCorreccion(data);
+      } catch (error) {
+        setAnswerError(error.message);
+      } finally {
+        setEnviando(false);
+      }
+    },
+    [quiz, index],
+  );
+
+  const query = readQuery();
+  const demo = {
+    operario: query.operario || config?.demo.operario || "",
+    contratista: query.contratista || config?.demo.contratista || "",
+    tareaId: query.tareaId || config?.demo.tareaId || "",
+  };
+
+  if (screen === "inicio") {
+    return (
+      <Inicio
+        loading={bootLoading}
+        error={bootError}
+        operarios={operarios}
+        demo={demo}
+        onRetry={() => setAttempt((value) => value + 1)}
+        onElegir={(chosen) => {
+          setOperario(chosen.nombre);
+          setContratista(chosen.contratista);
+          setScreen("tareas");
+        }}
+        onManual={(chosen) => {
+          setOperario(chosen.operario);
+          setContratista(chosen.contratista);
+          setScreen("tareas");
+        }}
+        onDemo={() => {
+          const task = tasks.find((item) => item.id === demo.tareaId);
+          if (!task) {
+            setBootError("La tarea de la demo no existe.");
+            return;
+          }
+          setOperario(demo.operario);
+          setContratista(demo.contratista);
+          setTarea(task);
+          setScreen("riesgos");
+        }}
+      />
+    );
+  }
+
+  if (screen === "tareas") {
+    return (
+      <Tareas
+        loading={false}
+        error=""
+        tasks={tasks}
+        onRetry={() => undefined}
+        onElegir={(task) => {
+          setTarea(task);
+          setScreen("riesgos");
+        }}
+      />
+    );
+  }
+
+  if (screen === "riesgos" && tarea) {
+    return (
+      <Riesgos
+        tarea={tarea}
+        loading={quizLoading}
+        error={quizError}
+        ready={quiz !== null}
+        onRetry={() => setQuizAttempt((value) => value + 1)}
+        onReady={() => {
+          setIndex(0);
+          setCorreccion(null);
+          setScreen("quiz");
+        }}
+        onBack={() => setScreen("tareas")}
+      />
+    );
+  }
+
+  if (screen === "quiz" && quiz) {
+    return (
+      <Quiz
+        pregunta={quiz.questions[index]}
+        index={index}
+        total={quiz.questions.length}
+        durationMs={config.questionMs}
+        correccion={correccion}
+        enviando={enviando}
+        error={answerError}
+        onAnswer={submitAnswer}
+        onNext={() => {
+          if (!correccion) {
+            return;
+          }
+          if (correccion.completa) {
+            setScreen("resultado");
+            return;
+          }
+          setIndex((value) => value + 1);
+          setCorreccion(null);
+          setAnswerError("");
+        }}
+      />
+    );
+  }
+
+  return (
+    <Resultado
+      loading={resultLoading}
+      error={resultError}
+      result={result}
+      onRetry={() => setScreen("resultado")}
+    />
+  );
+}
+
+export function App() {
+  const path = window.location.pathname;
+  if (path === "/reporte" || path.startsWith("/reporte/")) {
+    return <Reporte />;
+  }
+  return <Flujo />;
+}

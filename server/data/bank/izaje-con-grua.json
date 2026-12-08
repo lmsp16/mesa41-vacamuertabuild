@@ -1,0 +1,196 @@
+[
+  {
+    "id": "iza-01",
+    "riesgoId": "caida-carga",
+    "enunciado": "La pieza del set ya está eslingada y el operador va a despegar. ¿Qué tiene que estar cerrado antes de que la carga deje el suelo?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Nada más: con la eslinga tensa la traba del gancho puede quedar abierta.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "La traba del gancho. Recién ahí la carga puede despegar.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Alcanza con un solo ramal, aunque la pieza sea larga, si el enganchador la acompaña con la mano.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La traba evita que la eslinga se salga del gancho cuando la carga se mueve. Se cierra antes del despegue, no después."
+  },
+  {
+    "id": "iza-02",
+    "riesgoId": "caida-carga",
+    "enunciado": "¿En qué momento el enganchador suelta el aparejo?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Cuando la pieza está a un metro del suelo, para ganar tiempo de grúa.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "En el aire, si el operador confirma que el freno la tiene.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Cuando la pieza está apoyada, estable y las eslingas ya no tienen tensión.",
+        "correcta": true
+      },
+      {
+        "id": "d",
+        "texto": "Ni bien el señalero baja el brazo, aunque la carga siga colgada.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Soltar en el aire o antes de apoyar deja la pieza sin retención. El aparejo sale solo con la carga estable y sin tensión."
+  },
+  {
+    "id": "iza-03",
+    "riesgoId": "persona-en-radio",
+    "enunciado": "La carga ya va alta y un compañero quiere cruzar la planchada por debajo para alcanzar una herramienta. ¿Qué corresponde?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Que cruce rápido: si la pieza está alta no hay riesgo de aplastamiento.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Que no cruce. La zona bajo la carga y el radio de giro siguen cerrados toda la maniobra.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Que el enganchador lo acompañe caminando debajo, para ir viendo la carga.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La altura de la carga no habilita el paso. Si la pieza o un elemento se suelta, abajo no hay tiempo de salir."
+  },
+  {
+    "id": "iza-04",
+    "riesgoId": "aparejo-danado",
+    "enunciado": "La eslinga textil tiene la costura abierta en un tramo. El izaje es liviano respecto de la capacidad marcada. ¿Se usa?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "No. Se aparta, se marca fuera de servicio y se pide otra eslinga.",
+        "correcta": true
+      },
+      {
+        "id": "b",
+        "texto": "Sí, si el corte no llega a la mitad del ancho y la carga es liviana.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Sí, dándola vuelta para que el daño quede del lado de arriba.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Una costura abierta saca la eslinga de servicio. Bajar la carga o esconder el daño no le devuelve la capacidad."
+  },
+  {
+    "id": "iza-05",
+    "riesgoId": "aparejo-danado",
+    "enunciado": "Al grillete le falta el perno. En la caja de la cuadrilla hay un bulón del mismo diámetro. ¿Qué hacés?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Lo armás con el bulón: el diámetro alcanza para esta maniobra.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No lo usás. El perno original no se reemplaza con un bulón de herramientas.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Lo usás abierto, sin perno, porque la eslinga lo va a mantener en posición.",
+        "correcta": false
+      },
+      {
+        "id": "d",
+        "texto": "Lo usás si el grillete es más grande que la carga, aunque no tenga perno.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El perno del grillete es parte del accesorio de izaje. Un bulón de la caja no está calificado para esa función."
+  },
+  {
+    "id": "iza-06",
+    "riesgoId": "vuelco-grua",
+    "enunciado": "Llovió, el pad está blando y con el radio que pide la maniobra la tabla de carga no cierra. ¿Cómo sigue el izaje?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Se iza igual, más despacio, para no sacudir la grúa.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Se saca una placa para que la pata copie el suelo y se gana radio.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "No se iza así. Hay que mejorar el apoyo o cambiar radio y configuración hasta que la tabla cierre.",
+        "correcta": true
+      }
+    ],
+    "explicacion": "La tabla de carga y el apoyo de las patas definen si la grúa se queda adentro de su estabilidad. Ir más despacio no suma capacidad."
+  },
+  {
+    "id": "iza-07",
+    "riesgoId": "pluma-linea-electrica",
+    "enunciado": "En el giro, la pluma entraría a la zona de la línea aérea que bordea la locación. ¿Qué decide la maniobra?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Se cambia el plan: si el giro no entra fuera de la distancia del procedimiento, no se hace de esa forma.",
+        "correcta": true
+      },
+      {
+        "id": "b",
+        "texto": "El operador mira para arriba y frena solo si ve que va a tocar el cable.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Como la línea es del yacimiento y no de la distribuidora, la distancia no aplica.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La pluma no tiene que entrar a la zona prohibida para recién frenar. Si el giro no cierra con el procedimiento, la maniobra se rehace."
+  },
+  {
+    "id": "iza-08",
+    "riesgoId": "comunicacion-senalero",
+    "enunciado": "El señalero queda detrás de un camión de arena y la radio del pad no responde. La carga ya está en el aire. ¿Qué hace el operador?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sigue con la última seña que vio, para no dejar la carga colgada.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Detiene el movimiento hasta volver a ver al señalero o recuperar la radio.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Toma los gritos de cualquier compañero de la planchada como seña válida.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Sin señalero visible o sin radio, la orden no existe. La grúa se detiene hasta recuperar una sola señal clara."
+  }
+]

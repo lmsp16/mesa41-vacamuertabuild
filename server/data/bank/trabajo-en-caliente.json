@@ -1,0 +1,173 @@
+[
+  {
+    "id": "cal-01",
+    "riesgoId": "atmosfera-explosiva",
+    "enunciado": "El explosímetro, en la brida, marca por encima del límite que figura en el permiso de fuego. El olor a hidrocarburo es leve. ¿Se enciende?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, si el olor es leve y la línea ya fue cerrada.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No. Se ventila, se revisa el aislamiento y se vuelve a medir antes de encender.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sí, porque la medición del inicio del turno había dado bien.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La lectura de ahora manda, no el olor ni una medición vieja. Fuera del límite del permiso no hay arco ni corte."
+  },
+  {
+    "id": "cal-02",
+    "riesgoId": "atmosfera-explosiva",
+    "enunciado": "El explosímetro de la locación no enciende y el del turno anterior no está en el pad. ¿Cómo se habilita el trabajo en caliente?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Se huele la brida y, si no se siente gas, se suelda.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Se usa el valor que anotó el turno anterior en el permiso.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "No se habilita. Sin un equipo en servicio y calibrado no hay medición válida.",
+        "correcta": true
+      },
+      {
+        "id": "d",
+        "texto": "Se enciende un mechero corto lejos de la brida para ver si hay atmósfera.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Sin explosímetro en condiciones no hay forma de saber el LEL. Oler, copiar el turno anterior o probar con llama no reemplazan la medición."
+  },
+  {
+    "id": "cal-03",
+    "riesgoId": "quemadura-proyeccion",
+    "enunciado": "Un ayudante se queda al lado del arco para alcanzar la amoladora. Lleva los anteojos claros de la locación. ¿Alcanza?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "No. Quien mira el arco necesita pantalla o careta con el filtro que corresponde, no anteojos claros.",
+        "correcta": true
+      },
+      {
+        "id": "b",
+        "texto": "Sí, si no mira de frente y se da vuelta cada tanto.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "Sí, porque los anteojos de impacto cubren chispa y arco.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Los anteojos claros no filtran el arco. Quien permanece al lado de la soldadura usa la protección visual de la tarea, o se aparta detrás de una pantalla."
+  },
+  {
+    "id": "cal-04",
+    "riesgoId": "incendio-residual",
+    "enunciado": "Al lado del corte quedaron trapos con hidrocarburo y el extintor está en la camioneta, fuera del pad. ¿Qué se corrige antes de encender?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Nada: con un paso de distancia los trapos no alcanzan a tomar fuego.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Se retiran los trapos o se cubre lo que no se pueda sacar, y el extintor que corresponde queda en el punto de trabajo.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Se deja el extintor en la camioneta para que no se manche con hidrocarburo.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El combustible se saca o se cubre, y el extintor tiene que estar donde está el arco. En la camioneta llega tarde."
+  },
+  {
+    "id": "cal-05",
+    "riesgoId": "energia-no-aislada",
+    "enunciado": "Para soldar la brida, un compañero cerró la válvula y dijo que nadie la va a abrir. La línea no tiene candado ni tarjeta. ¿Alcanza el aislamiento?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, si el compañero se queda al lado de la válvula durante el arco.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Sí, si la presión que queda es baja y así no se para la producción.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "No. La línea se drena, se despresuriza y se bloquea con candado y tarjeta de quien hace el trabajo.",
+        "correcta": true
+      }
+    ],
+    "explicacion": "Cerrar de palabra no aísla la energía. Sin drenaje, despresurización, candado y tarjeta, el trabajo en caliente no empieza."
+  },
+  {
+    "id": "cal-06",
+    "riesgoId": "humos-soldadura",
+    "enunciado": "Estás soldando adentro de un skid semicerrado. Afuera hay viento, pero el humo del arco se queda en el recinto. ¿Qué corresponde?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Seguir: el viento de la cuenca siempre termina entrando.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Cortar y ventilar o extraer el humo antes de seguir. Aguantar la respiración no es el control.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Soldar más rápido para estar menos tiempo adentro.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El viento de afuera no ventila el skid si el humo no sale. La tarea sigue cuando hay extracción o ventilación, no cuando el operario aguanta."
+  },
+  {
+    "id": "cal-07",
+    "riesgoId": "permiso-y-vigia",
+    "enunciado": "El permiso de fuego venció y el vigía se fue a buscar agua. Falta un solo punto de soldadura. ¿Se termina?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, ese punto, porque el LEL ya se había medido.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Sí, si el soldador mira alrededor entre punto y punto y hace de vigía.",
+        "correcta": false
+      },
+      {
+        "id": "c",
+        "texto": "No. Se apaga hasta tener el permiso vigente y un vigía otra vez en el puesto.",
+        "correcta": true
+      },
+      {
+        "id": "d",
+        "texto": "Sí, si el extintor sigue al lado de la brida.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El permiso vencido y el puesto del vigía vacío cortan el trabajo en caliente. El soldador no cubre las dos funciones, y el extintor no reemplaza al vigía."
+  }
+]
