@@ -37,6 +37,14 @@ export function createApp({ webDist, content, llm, resultsPath, questionMs, demo
   });
   const app = express();
   app.use(express.json({ limit: "32kb" }));
+  app.use((req, res, next) => {
+    if (req.path === "/api/quiz" || req.path === "/api/answer" || req.path.startsWith("/api/result/")) {
+      res.on("finish", () => {
+        console.log(`api ${req.method} ${req.originalUrl} ${res.statusCode}`);
+      });
+    }
+    next();
+  });
 
   app.get("/api/health", (_req, res) => {
     res.status(200).json({ ok: true });

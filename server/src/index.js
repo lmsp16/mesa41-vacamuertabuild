@@ -1,9 +1,8 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createApp } from "./app.js";
-import { readDemoConfig, readLlmConfig, readQuestionMs } from "./config.js";
+import { readDemoConfig, readQuestionMs } from "./config.js";
 import { dataDir, loadContent, verifyStudyUrls } from "./content.js";
-import { createLlmClient, createLlmService } from "./llm.js";
 
 const portValue = process.env.PORT;
 const host = process.env.HOST;
@@ -27,18 +26,10 @@ const webDist = serveWeb
 
 const content = loadContent(dataDir);
 await verifyStudyUrls(content.tasks, fetch);
-const llmConfig = readLlmConfig(process.env);
-const llm = createLlmService({
-  client: createLlmClient(llmConfig),
-  model: llmConfig.model,
-  log: (line) => {
-    console.log(line);
-  },
-});
 const app = createApp({
   webDist,
   content,
-  llm,
+  llm: null,
   resultsPath: path.join(dataDir, "results.json"),
   questionMs: readQuestionMs(process.env),
   demo: readDemoConfig(process.env),
@@ -47,5 +38,4 @@ const app = createApp({
 
 app.listen(port, host, () => {
   console.log(`Primer Paso listening on http://${host}:${port}`);
-  llm.warmup();
 });
