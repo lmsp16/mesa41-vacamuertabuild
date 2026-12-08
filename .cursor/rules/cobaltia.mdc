@@ -1,0 +1,36 @@
+---
+description: Cobaltia loop — objectives, Plan→Build→Validate→Review→Retro (always on)
+alwaysApply: true
+---
+
+# Cobaltia
+
+Read [`.cursor/profile.md`](../profile.md) before `@plan-feature`, `@implement-feature`, or `@code-review`.
+
+## Objectives (every change)
+
+1. **Works** — meets requirements; run profile commands that apply.
+2. **Best practices** — profile zones, existing patterns, [`.cursor/checklists/review.md`](../checklists/review.md).
+3. **Security** — [`.cursor/checklists/security.md`](../checklists/security.md).
+
+## Loop
+
+1. **Plan** — Plan mode + `@plan-feature`. No source edits. User approves before build.
+2. **Build** — New Agent chat + `@implement-feature`. Branch from default; minimal diff; `allowedZones` only unless approved.
+3. **Validate** — Run profile `testCmd` / `lintCmd` / `typecheckCmd` / `dryRunCmd` / `playwrightCmd` as applicable.
+4. **Review** — New Agent chat + `@code-review`. Writes `docs/reviews/REVIEW-<id>.md`. No PR if BLOCKED.
+5. **Retro** — End every feature/bugfix with `@session-retro`. Log misses in [`.cursor/LESSONS.md`](../LESSONS.md); on repeat (≥2) promote into a rule, checklist, or CI check.
+
+Large work: optional `docs/plans/PLAN-<id>.md`. After BLOCKED: new build chat; fix only listed blockers; re-review.
+
+## Profile
+
+- Run profile commands when set / applicable.
+- Edit only `allowedZones`; not `architectZones` without explicit approval.
+- Respect forbidden languages/deps. Task scope only.
+
+## Secrets and ops
+
+- No credentials or production values in git.
+- Do not commit runtime secrets, session stores, or production data dumps.
+- Prefer dry-run / test harnesses over live side effects when validating risky paths.

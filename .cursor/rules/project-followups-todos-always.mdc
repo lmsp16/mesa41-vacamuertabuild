@@ -1,0 +1,33 @@
+---
+description: "Maintain .cursor/PROJECT_TODOS.md when a feature leaves mandatory performance, security, reusability, or best-practice follow-ups."
+alwaysApply: true
+---
+
+# Canonical project TODO list
+
+The only long-lived backlog for **must-do technical follow-ups** lives at **[`.cursor/PROJECT_TODOS.md`](../PROJECT_TODOS.md)**. Do not add parallel TODO registers in random README files—update this file (or the human issue tracker for non-technical work).
+
+## When you MUST add or update a row
+
+While implementing or reviewing a **feature**, if you identify work that **must** be done before the result is acceptable for **performance**, **security**, **reusability**, or **best practices**, append or edit a row in `PROJECT_TODOS.md`:
+
+- **Performance** — e.g. unbounded batch sizes, missing backpressure, sync I/O on hot paths, unbounded in-memory caches.
+- **Security** — e.g. weak auth defaults, secrets in logs, unsafe privileged endpoints, missing input validation.
+- **Reusability** — e.g. duplicated helpers that should be shared modules.
+- **Best practices** — e.g. missing tests for critical paths, idempotency gaps, broken public API contracts, missing error handling on operator flows.
+
+Skip trivial nitpicks and optional polish; those belong in normal backlog/issues.
+
+## How to write the entry
+
+1. Pick the right **section** (product-defined areas) or **Cross-cutting**.
+2. Use the table columns: **ID**, **Area**, **Category**, **Must-do**, **Context / files**.
+3. If you are **completing** an item in the same change, move it to a short “Done / archived” note at the bottom instead of deleting history.
+
+## Relationship to code comments
+
+A `// TODO` in code can stay as a **pointer**, but if the follow-up is **mandatory** for quality/security/performance, it must **also** appear in `PROJECT_TODOS.md`.
+
+## Relationship to feature READMEs
+
+READMEs describe **how the module works**. They must **not** host duplicate backlog tables — link to **[`.cursor/PROJECT_TODOS.md`](../PROJECT_TODOS.md)** instead.
