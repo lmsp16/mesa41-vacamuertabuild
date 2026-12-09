@@ -20,6 +20,7 @@ export default defineConfig(({ command, mode }) => {
       host: "0.0.0.0",
       port: 5173,
       strictPort: true,
+      allowedHosts: ["desk-lm.tail97488.ts.net"],
       proxy: env.PORT
         ? {
             "/api": `http://127.0.0.1:${env.PORT}`,

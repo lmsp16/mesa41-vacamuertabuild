@@ -12,11 +12,11 @@ Este documento es la pieza para el PDF del pitch y la referencia del repo. Los d
 
 La cuenca crece rápido y rota gente. El operario que entra a un pad puede no haber hecho esa maniobra en esa locación. El ATS existe, se lee en la charla pre-tarea, y después no queda registro de si esa persona entendió los riesgos que lo pueden lastimar a él y a quien trabaja al lado.
 
-Quien pierde:
+Quien pierde, en este orden:
 
-- **Horas.** La contratista capacita a ciegas, o capacita a todos en todo.
-- **Plata.** Una cuadrilla parada, un incidente, un reproceso de inducción.
-- **Riesgo.** El hueco no se ve hasta el accidente. Hoy casi no se mide antes de empezar.
+- **Las personas.** La seguridad y el bienestar del operario, y de quienes trabajan al lado en la misma locación. El hueco no se ve hasta el accidente.
+- **Las instalaciones y el ambiente.** Un incidente también daña equipos, la locación y el entorno.
+- **La plata, en segundo plano.** Lo que se gasta de más, lo que se pierde o lo que se deja de ganar: una cuadrilla parada, un reproceso, un día que no sale.
 
 Primer Paso mide ese conocimiento en el momento en que todavía se puede hacer algo: antes de la tarea. No reemplaza al supervisor y no autoriza ni bloquea el trabajo. Recomienda.
 

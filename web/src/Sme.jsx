@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { apiGet, apiPatch } from "./api.js";
+import { apiGet, apiPatch, apiPost } from "./api.js";
 import { RoleSwitch } from "./screens.jsx";
 import { BigButton, Screen } from "./ui.jsx";
 
@@ -151,6 +151,8 @@ export function Sme({ role, onRole }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [generating, setGenerating] = useState(false);
+  const [generateError, setGenerateError] = useState("");
 
   useEffect(() => {
     if (role !== "hse") {
@@ -215,6 +217,23 @@ export function Sme({ role, onRole }) {
     };
   }, [role, tareaId, attempt]);
 
+  async function generate() {
+    if (tareaId === "" || generating) {
+      return;
+    }
+    setGenerating(true);
+    setGenerateError("");
+    try {
+      const body = await apiPost(`/api/sme/bank/${tareaId}/drafts`, {});
+      setPreguntas(body.preguntas);
+      setFilter("draft");
+    } catch (generateFailure) {
+      setGenerateError(generateFailure.message);
+    } finally {
+      setGenerating(false);
+    }
+  }
+
   async function patch(preguntaId, body) {
     const saved = await apiPatch(`/api/sme/bank/${tareaId}/${preguntaId}`, body);
     setPreguntas((current) => current.map((pregunta) => (pregunta.id === preguntaId ? saved : pregunta)));
@@ -262,6 +281,10 @@ export function Sme({ role, onRole }) {
           ))}
         </select>
       </label>
+      <BigButton tone="gold" disabled={generating || tareaId === ""} onClick={generate}>
+        {generating ? "Generando preguntas..." : "Generar preguntas"}
+      </BigButton>
+      {generateError ? <p className="text-[#ffb0a8]">{generateError}</p> : null}
       <div className="flex flex-wrap gap-2" role="group" aria-label="Estado">
         {FILTERS.map((item) => (
           <button

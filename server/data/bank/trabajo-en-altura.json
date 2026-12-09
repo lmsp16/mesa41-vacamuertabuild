@@ -213,7 +213,7 @@
       }
     ],
     "explicacion": "No se suelta el cabo para cambiar de punto. El amarre sigue puesto.",
-    "status": "draft",
+    "status": "approved",
     "critica": true,
     "fuenteAts": "Amarre continuo: no se suelta el cabo para cambiar de punto."
   },

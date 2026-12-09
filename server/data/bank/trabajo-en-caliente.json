@@ -268,5 +268,213 @@
     "status": "draft",
     "critica": false,
     "fuenteAts": "Si el vigía se retira o el permiso vence, se apaga y se espera a reponer la condición."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-1",
+    "riesgoId": "atmosfera-explosiva",
+    "enunciado": "¿Qué se hace antes de encender el arco en una brida?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Oler la brida para detectar hidrocarburos.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Medir el LEL con explosímetro calibrado justo antes de encender.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Usar la medición hecha al inicio del turno.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La medición con explosímetro calibrado es el control directo para evitar la ignición de vapores.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Medición con explosímetro calibrado y en servicio, en el punto de trabajo, justo antes de encender."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-2",
+    "riesgoId": "quemadura-proyeccion",
+    "enunciado": "¿Qué EPP lleva el soldador para protegerse del arco y la escoria?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Anteojos claros y remera de algodón.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Careta con filtro, guantes de soldador y campera de cuero.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Solo el casco de seguridad y el chaleco reflectante.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El EPP específico para soldadura incluye careta, guantes y ropa de cuero para evitar quemaduras.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Careta con filtro acorde a la corriente, guantes de soldador, delantal o campera de cuero y polainas."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-3",
+    "riesgoId": "incendio-residual",
+    "enunciado": "¿Dónde debe estar el extintor durante el trabajo en caliente?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "En la camioneta para que no estorbe.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "En el punto de trabajo, a mano.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "En el skid, lejos del área de corte.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El extintor debe estar a mano en el punto de trabajo para una respuesta inmediata ante un fuego residual.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Extintor del tipo que corresponde, en el punto de trabajo y no en la camioneta."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-4",
+    "riesgoId": "energia-no-aislada",
+    "enunciado": "¿Cómo se asegura que la línea está aislada antes de soldar?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Pedir verbalmente que nadie abra la válvula.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Colocar candado y tarjeta a nombre del trabajador.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Cerrar la válvula y esperar a que baje la presión.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El bloqueo y etiquetado con candado y tarjeta es el control físico que garantiza el aislamiento de la energía.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Candado y tarjeta a nombre de quien hace el trabajo en caliente."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-5",
+    "riesgoId": "humos-soldadura",
+    "enunciado": "¿Qué se hace si el humo no sale del skid durante la soldadura?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Aguantar la respiración para terminar rápido.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Cortar la soldadura y mejorar la ventilación.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Abrir una ventana y seguir soldando sin pausa.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La ventilación o extracción es necesaria para evitar la inhalación de humos en recintos cerrados.",
+    "status": "draft",
+    "critica": false,
+    "fuenteAts": "Si el humo no sale del recinto, se corta y se mejora la ventilación."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-6",
+    "riesgoId": "permiso-y-vigia",
+    "enunciado": "¿Qué pasa si el vigía se retira del puesto mientras se suelda?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "El soldador asume el rol de vigía.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Se apaga el arco y se espera a reponer la condición.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Se continúa soldando hasta que vuelva el vigía.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El vigía es una condición crítica; sin él, el trabajo debe detenerse para reponer la seguridad.",
+    "status": "draft",
+    "critica": false,
+    "fuenteAts": "Si el vigía se retira o el permiso vence, se apaga y se espera a reponer la condición."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-7",
+    "riesgoId": "incendio-residual",
+    "enunciado": "¿Qué se hace con los trapos que no se pueden retirar del área de trabajo?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Dejarlos tal cual, ya que no son inflamables.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Cubrirlos con manta ignífuga.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Mojarlos con agua para que no ardan.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Cubrir con manta ignífuga es el control para prevenir incendios residuales en materiales combustibles.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Lo que no se puede sacar se cubre con manta ignífuga."
+  },
+  {
+    "id": "draft-trabajo-en-caliente-8",
+    "riesgoId": "atmosfera-explosiva",
+    "enunciado": "¿Es válido usar la medición de LEL hecha al inicio del turno para toda la soldadura?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, si el turno es corto.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No, se debe medir justo antes de encender.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sí, si el viento es constante.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La condición atmosférica puede cambiar; la medición debe ser inmediata antes de encender.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Una medición hecha al inicio del turno no habilita toda la soldadura."
   }
 ]

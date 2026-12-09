@@ -23,7 +23,7 @@ Add or update a row when implementation **defers** something still **required** 
 
 | ID | Area | Category | Must-do | Context / files |
 |----|------|----------|---------|-----------------|
-| PP-2 | Primer Paso | Security | The Operario / HSE SME switch only hides other people's data in the browser. `GET /api/report`, `GET /api/operarios`, `GET /api/sme/bank/:tareaId` and `PATCH /api/sme/bank/:tareaId/:preguntaId` still have no auth. Enforce the role on the server before any real deployment. | `web/src/role.js`, `web/src/Sme.jsx`, `server/src/app.js`, `server/src/bankService.js` |
+| PP-2 | Primer Paso | Security | The Operario / HSE SME switch only hides other people's data in the browser. `GET /api/report`, `GET /api/operarios`, `GET /api/sme/bank/:tareaId`, `POST /api/sme/bank/:tareaId/drafts` and `PATCH /api/sme/bank/:tareaId/:preguntaId` still have no auth. Enforce the role on the server before any real deployment. | `web/src/role.js`, `web/src/Sme.jsx`, `server/src/app.js`, `server/src/bankService.js` |
 
 ## Primer Paso
 

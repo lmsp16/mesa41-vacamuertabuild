@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { LLM_TIMEOUT_MS, MAX_QUIZ_QUESTIONS, MIN_BANK_QUESTIONS } from "./constants.js";
+import { DRAFT_TIMEOUT_MS, LLM_TIMEOUT_MS, MAX_QUIZ_QUESTIONS, MIN_BANK_QUESTIONS } from "./constants.js";
 import { cloneQuestion } from "./quiz.js";
 import { draftQuestionSchema, feedbackTextSchema, generatedBatchSchema } from "./schemas.js";
 import { readLlmConfig } from "./config.js";
@@ -154,7 +154,7 @@ Español rioplatense, frases cortas, jerga de locación.
 No incluyas puntajes ni el estado de la pregunta.`;
 }
 
-async function complete(client, model, prompt, maxTokens) {
+async function complete(client, model, prompt, maxTokens, timeoutMs) {
   const response = await client.post("/chat/completions", {
     body: {
       model,
@@ -167,7 +167,7 @@ async function complete(client, model, prompt, maxTokens) {
       temperature: 0.4,
       max_tokens: maxTokens,
     },
-    timeout: LLM_TIMEOUT_MS,
+    timeout: timeoutMs,
   });
   const text = messageText(response);
   if (text.trim() === "") {
@@ -200,7 +200,7 @@ export function mixWithBank(generated, bank, minBank, maxQuiz) {
 }
 
 async function requestQuestions(client, model, ats) {
-  const json = await complete(client, model, questionsPrompt(ats), 1800);
+  const json = await complete(client, model, questionsPrompt(ats), 1800, LLM_TIMEOUT_MS);
   const parsed = generatedBatchSchema.parse(json);
   const known = new Set(ats.riesgos.map((riesgo) => riesgo.id));
   const kept = parsed.preguntas.filter((question) => known.has(question.riesgoId));
@@ -237,7 +237,7 @@ export function createLlmService({ client, model, log }) {
     async writeFeedback(input) {
       const started = Date.now();
       try {
-        const json = await complete(client, model, feedbackPrompt(input), 1800);
+        const json = await complete(client, model, feedbackPrompt(input), 1800, LLM_TIMEOUT_MS);
         const parsed = feedbackTextSchema.parse(json);
         log(`llm writeFeedback latency_ms=${Date.now() - started} status=ok`);
         return parsed.texto;
@@ -249,7 +249,7 @@ export function createLlmService({ client, model, log }) {
     async writeReportInsights(payload) {
       const started = Date.now();
       try {
-        const json = await complete(client, model, insightsPrompt(payload), 1800);
+        const json = await complete(client, model, insightsPrompt(payload), 1800, LLM_TIMEOUT_MS);
         const parsed = feedbackTextSchema.parse(json);
         log(`llm writeReportInsights latency_ms=${Date.now() - started} status=ok`);
         return parsed.texto;
@@ -259,7 +259,8 @@ export function createLlmService({ client, model, log }) {
       }
     },
     async draftQuestions(ats, count) {
-      const json = await complete(client, model, draftPrompt(ats, count), 4000);
+      const started = Date.now();
+      const json = await complete(client, model, draftPrompt(ats, count), 4000, DRAFT_TIMEOUT_MS);
       const list = Array.isArray(json?.preguntas) ? json.preguntas : [];
       const known = new Set(ats.riesgos.map((riesgo) => riesgo.id));
       const kept = [];
@@ -279,12 +280,14 @@ export function createLlmService({ client, model, log }) {
           status: "draft",
         });
       }
-      return kept.slice(0, count);
+      const questions = kept.slice(0, count);
+      log(`llm draftQuestions latency_ms=${Date.now() - started} status=ok count=${questions.length}`);
+      return questions;
     },
     async warmup() {
       const started = Date.now();
       try {
-        await complete(client, model, 'Devolvé {"ok":true}.', 1800);
+        await complete(client, model, 'Devolvé {"ok":true}.', 1800, LLM_TIMEOUT_MS);
         log(`llm warmup latency_ms=${Date.now() - started} status=ok`);
       } catch (error) {
         log(`llm warmup latency_ms=${Date.now() - started} status=fallback error=${error.name}`);

@@ -2,7 +2,7 @@ import express from "express";
 import path from "node:path";
 import { createBankService } from "./bankService.js";
 import { readDemoConfig, readQuestionMs } from "./config.js";
-import { LLM_TIMEOUT_MS } from "./constants.js";
+import { LIVE_DRAFT_COUNT, LLM_TIMEOUT_MS } from "./constants.js";
 import { dataDir, loadContent } from "./content.js";
 import { CANNED_INSIGHTS, withDeadline } from "./deadline.js";
 import { httpError } from "./http.js";
@@ -121,6 +121,32 @@ export function createApp({ webDist, content, llm, resultsPath, questionMs, demo
   app.get("/api/result/:quizId", async (req, res, next) => {
     try {
       res.status(200).json(await quizzes.result(req.params.quizId));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post("/api/sme/bank/:tareaId/drafts", async (req, res, next) => {
+    try {
+      if (!resolvedLlm) {
+        throw httpError(503, "La IA no está configurada.");
+      }
+      const tareaId = req.params.tareaId;
+      const task = resolvedContent.tasks.find((item) => item.id === tareaId);
+      if (!task) {
+        throw httpError(404, "Tarea no encontrada.");
+      }
+      let drafts;
+      try {
+        drafts = await resolvedLlm.draftQuestions(task, LIVE_DRAFT_COUNT);
+      } catch (error) {
+        console.error(`llm draftQuestions status=error name=${error.name}`);
+        throw httpError(502, "No se pudieron generar preguntas.");
+      }
+      if (drafts.length === 0) {
+        throw httpError(502, "No se pudieron generar preguntas.");
+      }
+      res.status(200).json(await bank.appendDrafts(tareaId, drafts));
     } catch (error) {
       next(error);
     }

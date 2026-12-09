@@ -220,7 +220,7 @@
   {
     "id": "draft-iza-01",
     "riesgoId": "caida-carga",
-    "enunciado": "La pieza es larga y el centro de gravedad no está en el medio. ¿Cómo se eslinga?",
+    "enunciado": "La carga es larga y el centro de gravedad no está en el medio. ¿Cómo se eslinga?",
     "opciones": [
       {
         "id": "a",

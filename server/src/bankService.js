@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { toRuntimeQuestion, toStoredQuestion } from "./content.js";
+import { appendDrafts } from "./drafts.js";
 import { httpError } from "./http.js";
 import { bankSchema, questionSchema, smePatchSchema } from "./schemas.js";
 import { writeJsonAtomic } from "./store.js";
@@ -69,6 +70,23 @@ export function createBankService(content) {
           stored.map((question) => toRuntimeQuestion(question)),
         );
         return merged.data;
+      });
+    },
+    appendDrafts(tareaId, drafts) {
+      const filePath = bankPath(content, tareaId);
+      return enqueue(tareaId, async () => {
+        let result;
+        try {
+          result = await appendDrafts({ tareaId, drafts, dir: content.dir });
+        } catch {
+          throw httpError(502, "No se pudieron generar preguntas.");
+        }
+        const stored = bankSchema.parse(JSON.parse(await readFile(filePath, "utf8")));
+        content.bank.set(
+          tareaId,
+          stored.map((question) => toRuntimeQuestion(question)),
+        );
+        return { appended: result.appended, preguntas: stored };
       });
     },
   };
