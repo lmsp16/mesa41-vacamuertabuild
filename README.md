@@ -4,9 +4,9 @@
 
 Vertical HSE · Vaca Muerta Build · 9 de diciembre de 2026.
 
-Equipo: Lucas Mombello, Juan Cruz y Gabriela Acha (HSE).
+Equipo: Mesa 41
 
-Este documento es la pieza para el PDF del pitch y la referencia del repo. Los dos minutos hablados no se leen de acá: van abajo, en [Cómo decirlo en 2 minutos](#cómo-decirlo-en-2-minutos). La guía de la sala es [pitchvacamuertabuilder.netlify.app](https://pitchvacamuertabuilder.netlify.app/) (Sabrina Prieto).
+Este documento es la pieza para el PDF del pitch y la referencia del repo. Los dos minutos hablados no se leen de acá: van abajo, en [Cómo decirlo en 2 minutos](#cómo-decirlo-en-2-minutos). La guía de la sala es [pitchvacamuertabuilder.netlify.app](https://pitchvacamuertabuilder.netlify.app/).
 
 ## Por qué importa
 
