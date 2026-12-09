@@ -23,13 +23,13 @@ Add or update a row when implementation **defers** something still **required** 
 
 | ID | Area | Category | Must-do | Context / files |
 |----|------|----------|---------|-----------------|
-| | | | *(none yet — add when deferring must-dos)* | |
+| PP-2 | Primer Paso | Security | The Operario / Referente HSE switch only hides other people's data in the browser. `GET /api/report` and `GET /api/operarios` still return names and scores with no auth. Enforce the role on the server before any real deployment. | `web/src/role.js`, `web/src/screens.jsx`, `server/src/app.js` |
 
-## Area (rename / add sections per product)
+## Primer Paso
 
 | ID | Area | Category | Must-do | Context / files |
 |----|------|----------|---------|-----------------|
-| | | | | |
+| PP-1 | Operator flow | Best practices | Do not let the worker choose the task. The app should assign today's job from the ATS / work permit. The current list is only for the demo. | `web/src/App.jsx`, `web/src/screens.jsx` (`Tareas`) |
 
 ---
 

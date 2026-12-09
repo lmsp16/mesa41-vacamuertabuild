@@ -9,18 +9,18 @@ export const CONTRATISTA_B = "Patagonia Montajes";
 export const RECENT_FROM = "2026-06-01";
 
 const OPERARIOS = [
-  { id: "op-01", nombre: "Mateo Alvarez", contratista: CONTRATISTA_A, ingreso: "2022-04-12" },
-  { id: "op-02", nombre: "Sofia Benitez", contratista: CONTRATISTA_A, ingreso: "2021-11-03" },
-  { id: "op-03", nombre: "Bruno Castillo", contratista: CONTRATISTA_A, ingreso: "2023-02-18" },
-  { id: "op-04", nombre: "Lucia Dominguez", contratista: CONTRATISTA_A, ingreso: "2023-08-01" },
-  { id: "op-05", nombre: "Thiago Escobar", contratista: CONTRATISTA_A, ingreso: "2026-09-15" },
-  { id: "op-06", nombre: "Valentina Ferreyra", contratista: CONTRATISTA_A, ingreso: "2026-10-02" },
-  { id: "op-07", nombre: "Joaquin Godoy", contratista: CONTRATISTA_B, ingreso: "2020-06-20" },
-  { id: "op-08", nombre: "Camila Herrera", contratista: CONTRATISTA_B, ingreso: "2022-01-09" },
-  { id: "op-09", nombre: "Facundo Ibarra", contratista: CONTRATISTA_B, ingreso: "2024-05-11" },
-  { id: "op-10", nombre: "Martina Juarez", contratista: CONTRATISTA_B, ingreso: "2024-12-01" },
-  { id: "op-11", nombre: "Nicolas Luna", contratista: CONTRATISTA_B, ingreso: "2026-08-19" },
-  { id: "op-12", nombre: "Abril Molina", contratista: CONTRATISTA_B, ingreso: "2026-11-03" },
+  { id: "op-01", legajo: "1001", nombre: "Mateo Alvarez", contratista: CONTRATISTA_A, ingreso: "2022-04-12" },
+  { id: "op-02", legajo: "1002", nombre: "Sofia Benitez", contratista: CONTRATISTA_A, ingreso: "2021-11-03" },
+  { id: "op-03", legajo: "1003", nombre: "Bruno Castillo", contratista: CONTRATISTA_A, ingreso: "2023-02-18" },
+  { id: "op-04", legajo: "1004", nombre: "Lucia Dominguez", contratista: CONTRATISTA_A, ingreso: "2023-08-01" },
+  { id: "op-05", legajo: "1005", nombre: "Thiago Escobar", contratista: CONTRATISTA_A, ingreso: "2026-09-15" },
+  { id: "op-06", legajo: "1006", nombre: "Valentina Ferreyra", contratista: CONTRATISTA_A, ingreso: "2026-10-02" },
+  { id: "op-07", legajo: "1007", nombre: "Joaquin Godoy", contratista: CONTRATISTA_B, ingreso: "2020-06-20" },
+  { id: "op-08", legajo: "1008", nombre: "Camila Herrera", contratista: CONTRATISTA_B, ingreso: "2022-01-09" },
+  { id: "op-09", legajo: "1009", nombre: "Facundo Ibarra", contratista: CONTRATISTA_B, ingreso: "2024-05-11" },
+  { id: "op-10", legajo: "1010", nombre: "Martina Juarez", contratista: CONTRATISTA_B, ingreso: "2024-12-01" },
+  { id: "op-11", legajo: "1011", nombre: "Nicolas Luna", contratista: CONTRATISTA_B, ingreso: "2026-08-19" },
+  { id: "op-12", legajo: "1012", nombre: "Abril Molina", contratista: CONTRATISTA_B, ingreso: "2026-11-03" },
 ];
 
 export function failedRiskIds(operario, tareaId) {

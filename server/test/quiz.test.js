@@ -7,6 +7,7 @@ import { createApp } from "../src/app.js";
 import { dataDir, loadContent } from "../src/content.js";
 import { ANSWER_MARGIN_MS } from "../src/constants.js";
 import { cloneQuestion } from "../src/quiz.js";
+import { resolveIdentity } from "../src/quizService.js";
 
 const content = loadContent(dataDir);
 
@@ -41,6 +42,19 @@ function appWith(extra) {
     ...extra,
   });
 }
+
+describe("identidad", () => {
+  it("resuelve el legajo a la contratista y no devuelve el nombre", () => {
+    const known = resolveIdentity(content.operarios, "1001", "Demo");
+    expect(known).toEqual({ operario: "1001", contratista: "Andes Servicios Petroleros" });
+    expect(JSON.stringify(known).includes("Mateo")).toBe(false);
+
+    expect(resolveIdentity(content.operarios, "9999", "Demo")).toEqual({
+      operario: "9999",
+      contratista: "Demo",
+    });
+  });
+});
 
 describe("quiz", () => {
   it("no manda la correcta, rechaza la respuesta tarde y guarda el resultado", async () => {

@@ -49,17 +49,22 @@ describe("ATS y banco", () => {
   const banks = listBanks();
   const atsById = new Map(atsDocuments.map((ats) => [ats.id, ats]));
 
-  it("carga tres ATS que pasan el esquema", () => {
-    expect(atsDocuments).toHaveLength(3);
+  it("carga los ATS que pasan el esquema, incluido uno sin riesgo alto", () => {
+    expect(atsDocuments).toHaveLength(4);
     expect(atsDocuments.map((ats) => ats.id).sort()).toEqual([
       "izaje-con-grua",
+      "orden-y-limpieza",
       "trabajo-en-altura",
       "trabajo-en-caliente",
     ]);
+    const limpieza = atsById.get("orden-y-limpieza");
+    expect(limpieza.riesgos.some((riesgo) => riesgo.criticidad === "alta")).toBe(false);
+    expect(limpieza.riesgos.some((riesgo) => riesgo.criticidad === "media")).toBe(true);
+    expect(limpieza.riesgos.some((riesgo) => riesgo.criticidad === "baja")).toBe(true);
   });
 
   it("cada pregunta pasa el esquema, apunta a un riesgo del ATS y tiene una sola opción correcta", () => {
-    expect(banks).toHaveLength(3);
+    expect(banks).toHaveLength(4);
 
     for (const bank of banks) {
       const ats = atsById.get(bank.atsId);
@@ -87,6 +92,7 @@ describe("GET /api/tasks", () => {
     expect(response.status).toBe(200);
     expect(response.body.map((ats) => ats.id).sort()).toEqual([
       "izaje-con-grua",
+      "orden-y-limpieza",
       "trabajo-en-altura",
       "trabajo-en-caliente",
     ]);

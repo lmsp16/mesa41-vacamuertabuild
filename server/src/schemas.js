@@ -119,6 +119,7 @@ export const answerRequestSchema = z.object({
 
 export const operarioSchema = z.object({
   id: z.string().min(1),
+  legajo: z.string().regex(/^\d{4,8}$/),
   nombre: z.string().min(1),
   contratista: z.string().min(1),
   ingreso: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

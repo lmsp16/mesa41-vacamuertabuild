@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { apiGet, startQuiz, apiPost } from "./api.js";
+import { apiGet, apiPost, clearPendingQuizzes, startQuiz } from "./api.js";
+import { readRole, writeRole } from "./role.js";
 import { Inicio, Quiz, Reporte, Resultado, Riesgos, Tareas } from "./screens.jsx";
 
 function readQuery() {
@@ -7,16 +8,18 @@ function readQuery() {
   return {
     operario: params.get("operario") ?? "",
     contratista: params.get("contratista") ?? "",
-    tareaId: params.get("tarea") ?? "",
   };
 }
 
-function Flujo() {
+function digitsOnly(value) {
+  return /^\d{1,8}$/.test(value) ? value : "";
+}
+
+function Flujo({ role, onRole }) {
   const [bootLoading, setBootLoading] = useState(true);
   const [bootError, setBootError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [config, setConfig] = useState(null);
-  const [operarios, setOperarios] = useState([]);
   const [tasks, setTasks] = useState([]);
   const [screen, setScreen] = useState("inicio");
   const [operario, setOperario] = useState("");
@@ -38,13 +41,12 @@ function Flujo() {
   useEffect(() => {
     let active = true;
     setBootLoading(true);
-    Promise.all([apiGet("/api/config"), apiGet("/api/operarios"), apiGet("/api/tasks")])
-      .then(([nextConfig, nextOperarios, nextTasks]) => {
+    Promise.all([apiGet("/api/config"), apiGet("/api/tasks")])
+      .then(([nextConfig, nextTasks]) => {
         if (!active) {
           return;
         }
         setConfig(nextConfig);
-        setOperarios(nextOperarios.operarios);
         setTasks(Array.isArray(nextTasks) ? nextTasks : nextTasks.tasks);
         setBootError("");
       })
@@ -62,6 +64,22 @@ function Flujo() {
       active = false;
     };
   }, [attempt]);
+
+  const resetFlow = useCallback(() => {
+    quizRequest.current += 1;
+    clearPendingQuizzes();
+    setTarea(null);
+    setQuiz(null);
+    setQuizLoading(false);
+    setQuizError("");
+    setIndex(0);
+    setCorreccion(null);
+    setAnswerError("");
+    setResult(null);
+    setResultError("");
+    setResultLoading(false);
+    setEnviando(false);
+  }, []);
 
   const beginQuiz = useCallback(async () => {
     if (!tarea || quizLoading) {
@@ -147,40 +165,24 @@ function Flujo() {
   );
 
   const query = readQuery();
-  const demo = {
-    operario: query.operario || config?.demo.operario || "",
-    contratista: query.contratista || config?.demo.contratista || "",
-    tareaId: query.tareaId || config?.demo.tareaId || "",
-  };
+  const demoContratista = query.contratista || config?.demo.contratista || "";
+  const legajoInicial = digitsOnly(query.operario || config?.demo.operario || "");
 
   if (screen === "inicio") {
     return (
       <Inicio
+        key={`${bootLoading ? "loading" : "ready"}-${legajoInicial}`}
         loading={bootLoading}
         error={bootError}
-        operarios={operarios}
-        demo={demo}
+        legajoInicial={legajoInicial}
+        role={role}
+        onRole={onRole}
         onRetry={() => setAttempt((value) => value + 1)}
-        onElegir={(chosen) => {
-          setOperario(chosen.nombre);
-          setContratista(chosen.contratista);
+        onContinue={(legajo) => {
+          resetFlow();
+          setOperario(legajo);
+          setContratista(demoContratista.trim() === "" ? "Demo" : demoContratista.trim());
           setScreen("tareas");
-        }}
-        onManual={(chosen) => {
-          setOperario(chosen.operario);
-          setContratista(chosen.contratista);
-          setScreen("tareas");
-        }}
-        onDemo={() => {
-          const task = tasks.find((item) => item.id === demo.tareaId);
-          if (!task) {
-            setBootError("La tarea de la demo no existe.");
-            return;
-          }
-          setOperario(demo.operario);
-          setContratista(demo.contratista);
-          setTarea(task);
-          setScreen("riesgos");
         }}
       />
     );
@@ -189,12 +191,21 @@ function Flujo() {
   if (screen === "tareas") {
     return (
       <Tareas
+        key={operario}
         loading={false}
         error=""
         tasks={tasks}
+        legajo={operario}
         onRetry={() => undefined}
+        onCambiar={() => {
+          resetFlow();
+          setOperario("");
+          setContratista("");
+          setScreen("inicio");
+        }}
         onElegir={(task) => {
           quizRequest.current += 1;
+          clearPendingQuizzes();
           setTarea(task);
           setQuiz(null);
           setQuizError("");
@@ -208,6 +219,7 @@ function Flujo() {
   if (screen === "riesgos" && tarea) {
     return (
       <Riesgos
+        key={`${operario}:${tarea.id}`}
         tarea={tarea}
         loading={quizLoading}
         error={quizError}
@@ -257,15 +269,21 @@ function Flujo() {
       loading={resultLoading}
       error={resultError}
       result={result}
+      showReport={role === "hse"}
       onRetry={() => setResultAttempt((value) => value + 1)}
     />
   );
 }
 
 export function App() {
+  const [role, setRole] = useState(() => readRole(window.sessionStorage));
+  const onRole = useCallback((next) => {
+    writeRole(window.sessionStorage, next);
+    setRole(next);
+  }, []);
   const path = window.location.pathname;
   if (path === "/reporte" || path.startsWith("/reporte/")) {
-    return <Reporte />;
+    return <Reporte role={role} onRole={onRole} />;
   }
-  return <Flujo />;
+  return <Flujo role={role} onRole={onRole} />;
 }

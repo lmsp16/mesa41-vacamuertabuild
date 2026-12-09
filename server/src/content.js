@@ -6,7 +6,7 @@ import { z } from "zod";
 
 export const dataDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../data");
 
-const TASK_ORDER = ["trabajo-en-altura", "izaje-con-grua", "trabajo-en-caliente"];
+const TASK_ORDER = ["trabajo-en-altura", "izaje-con-grua", "trabajo-en-caliente", "orden-y-limpieza"];
 
 function readJson(file) {
   return JSON.parse(readFileSync(file, "utf8"));
@@ -31,8 +31,13 @@ export function loadTasks(dir) {
     }
     return task;
   });
-  if (tasks.length !== 3) {
-    throw new Error(`Se esperaban 3 ATS y hay ${tasks.length}.`);
+  if (tasks.length !== TASK_ORDER.length) {
+    throw new Error(`Se esperaban ${TASK_ORDER.length} ATS y hay ${tasks.length}.`);
+  }
+  for (const task of tasks) {
+    if (!TASK_ORDER.includes(task.id)) {
+      throw new Error(`ATS ${task.id} no está en el orden conocido.`);
+    }
   }
   const riskIds = tasks.flatMap((task) => task.riesgos.map((riesgo) => riesgo.id));
   if (new Set(riskIds).size !== riskIds.length) {

@@ -69,6 +69,14 @@ async function finishSession({ session, content, llm, store }) {
   return result;
 }
 
+export function resolveIdentity(operarios, operario, contratista) {
+  const match = operarios.find((item) => item.legajo === operario);
+  if (!match) {
+    return { operario, contratista };
+  }
+  return { operario: match.legajo, contratista: match.contratista };
+}
+
 export function createQuizService({ content, llm, store, questionMs, random }) {
   return {
     async start({ operario, contratista, tareaId }) {
@@ -77,6 +85,7 @@ export function createQuizService({ content, llm, store, questionMs, random }) {
       if (!task || !bank) {
         throw httpError(404, "Tarea no encontrada.");
       }
+      const identity = resolveIdentity(content.operarios, operario, contratista);
       const pack = llm
         ? await llm.generateQuestions(task, bank)
         : {
@@ -93,8 +102,8 @@ export function createQuizService({ content, llm, store, questionMs, random }) {
       const quizId = randomUUID();
       store.putSession({
         quizId,
-        operario,
-        contratista,
+        operario: identity.operario,
+        contratista: identity.contratista,
         tareaId,
         questions,
         answers: [],

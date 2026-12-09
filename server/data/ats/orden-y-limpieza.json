@@ -1,0 +1,73 @@
+{
+  "id": "orden-y-limpieza",
+  "titulo": "Orden y limpieza del pad",
+  "descripcion": "Tarea ficticia de recorrer el pad al cierre del turno: enrollar mangueras, juntar herramientas y dejar el paso libre. El riesgo más alto de esta muestra es medio. El contenido es sintético y no describe una locación real.",
+  "pasos": [
+    "Recorrer el pad con el supervisor y marcar lo que queda fuera de lugar.",
+    "Enrollar mangueras y cables sobre los soportes, fuera del paso.",
+    "Juntar las herramientas en el pañol del equipo.",
+    "Dejar el área barrida y avisar si falta algo para el turno que entra."
+  ],
+  "riesgos": [
+    {
+      "id": "tropiezo-mangueras",
+      "nombre": "Tropiezo con mangueras en el paso",
+      "descripcion": "Una manguera o un cable cruzado en la senda del pad puede hacer caer a quien camina con las manos ocupadas.",
+      "criticidad": "media",
+      "controles": [
+        "Las mangueras se enrollan en el soporte, no se dejan cruzando el paso.",
+        "Si una manguera tiene que quedar tendida, se marca y se pasa por encima con una protección.",
+        "Se camina mirando el piso cuando se carga una herramienta."
+      ],
+      "recurso": {
+        "titulo": "Guía técnica de prevención: señalización (SRT)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/05_guia_senalizacion_ok.pdf"
+      }
+    },
+    {
+      "id": "golpe-herramientas",
+      "nombre": "Golpe con una herramienta suelta",
+      "descripcion": "Una llave o una barra dejada sobre una baranda puede caer y golpear a quien pasa debajo.",
+      "criticidad": "baja",
+      "controles": [
+        "Cada herramienta vuelve al pañol al terminar el ajuste.",
+        "No se apoyan herramientas sobre barandas, bridas ni el piso del paso.",
+        "Si cae una herramienta, se avisa antes de seguir caminando por debajo."
+      ],
+      "recurso": {
+        "titulo": "El arnés y trabajo en altura (SRT)",
+        "url": "https://www.argentina.gob.ar/srt/museosrt/ppf/arnes-trabajo-altura"
+      }
+    },
+    {
+      "id": "polvo-viento",
+      "nombre": "Polvo levantado por el viento",
+      "descripcion": "Al barrer el pad con viento de cuenca, el polvo entra a los ojos y a las vías respiratorias de quien está al lado.",
+      "criticidad": "media",
+      "controles": [
+        "Se humedece el polvo antes de barrerlo si el procedimiento del pad lo permite.",
+        "Se barre a favor del viento y se avisa a quien está en la dirección del polvo.",
+        "Se usan los anteojos de la tarea cuando hay polvo en el aire."
+      ],
+      "recurso": {
+        "titulo": "Ficha SRT: espacios confinados en la industria petrolera",
+        "url": "https://www.argentina.gob.ar/sites/default/files/ft_ec_petroleo_jun2022.pdf"
+      }
+    },
+    {
+      "id": "calor-jornada",
+      "nombre": "Calor al final de la jornada",
+      "descripcion": "El recorrido de cierre, hecho apurado y sin agua, suma fatiga por calor en un pad al sol.",
+      "criticidad": "media",
+      "controles": [
+        "Hay agua a mano antes de empezar el recorrido.",
+        "Si hay mareo o dolor de cabeza, se corta y se avisa al supervisor.",
+        "No se apura el cierre salteando el enrollado de las mangueras."
+      ],
+      "recurso": {
+        "titulo": "Guía técnica de prevención: incendios y plan de evacuación (SRT)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/01_guia_prevencion_de_incendios_ok.pdf"
+      }
+    }
+  ]
+}

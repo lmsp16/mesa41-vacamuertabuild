@@ -6,6 +6,7 @@ Append-only. Agents and developers log misses at end of a task via `@session-ret
 | Date | Category | What was missed | Root cause | Occurrences | Status |
 |------|----------|-----------------|------------|-------------|--------|
 | 2026-07-26 | requirements | Planned framework cleanup as HEAD rollback instead of standardizing the intentional product-harness copy | Assumed deleted files were accidental drift | 1 | logged |
+| 2026-12-09 | best-practice | Report screen crashed on the first HSE render because `data` was still null while `loading` was already false | The role effect clears loading before the next effect starts the request; the render must treat missing data as loading | 1 | logged |
 
 Categories: `requirements` | `best-practice` | `security` | `tooling`
 

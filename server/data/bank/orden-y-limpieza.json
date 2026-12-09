@@ -1,0 +1,68 @@
+[
+  {
+    "id": "ord-01",
+    "riesgoId": "tropiezo-mangueras",
+    "enunciado": "Al cerrar el turno, una manguera cruza la senda por donde entra la cuadrilla. ¿Qué corresponde?",
+    "opciones": [
+      { "id": "a", "texto": "Dejarla: de noche se ve igual.", "correcta": false },
+      { "id": "b", "texto": "Enrollarla en el soporte, fuera del paso.", "correcta": true },
+      { "id": "c", "texto": "Patearla a un costado y seguir con la próxima.", "correcta": false }
+    ],
+    "explicacion": "Una manguera en la senda es un tropiezo. Se enrolla en el soporte antes de dejar el pad."
+  },
+  {
+    "id": "ord-02",
+    "riesgoId": "tropiezo-mangueras",
+    "enunciado": "La manguera tiene que quedar tendida un rato más porque el equipo sigue en uso. ¿Cómo se deja el paso?",
+    "opciones": [
+      { "id": "a", "texto": "Se marca y se cubre el cruce para que se pueda pasar.", "correcta": true },
+      { "id": "b", "texto": "Se deja sin marca: el que camina tiene que mirar.", "correcta": false },
+      { "id": "c", "texto": "Se esconde bajo tierra suelta para que no se vea.", "correcta": false }
+    ],
+    "explicacion": "Si la manguera no se puede enrollar, el cruce se marca y se protege. Esconderla no saca el tropiezo."
+  },
+  {
+    "id": "ord-03",
+    "riesgoId": "golpe-herramientas",
+    "enunciado": "Terminó el ajuste y la llave quedó sobre la baranda. ¿Qué se hace?",
+    "opciones": [
+      { "id": "a", "texto": "Se deja para el turno que entra.", "correcta": false },
+      { "id": "b", "texto": "Se baja al pañol antes de seguir el recorrido.", "correcta": true },
+      { "id": "c", "texto": "Se empuja más al centro de la baranda para que no caiga.", "correcta": false }
+    ],
+    "explicacion": "Una herramienta sobre la baranda puede caer sobre quien pasa. Vuelve al pañol al terminar."
+  },
+  {
+    "id": "ord-04",
+    "riesgoId": "polvo-viento",
+    "enunciado": "Hay que barrer el pad y el viento va hacia la cuadrilla que arma una conexión. ¿Qué se hace?",
+    "opciones": [
+      { "id": "a", "texto": "Se barre igual, de espaldas al viento, sin avisar.", "correcta": false },
+      { "id": "b", "texto": "Se avisa, se barre a favor del viento y se humedece el polvo si el procedimiento lo permite.", "correcta": true },
+      { "id": "c", "texto": "Se espera a que el polvo tape el trabajo de al lado y después se barre.", "correcta": false }
+    ],
+    "explicacion": "El polvo no se tira encima de quien trabaja al lado. Se avisa, se barre a favor del viento y, si corresponde, se humedece."
+  },
+  {
+    "id": "ord-05",
+    "riesgoId": "calor-jornada",
+    "enunciado": "En el recorrido de cierre aparece mareo y dolor de cabeza. ¿Qué corresponde?",
+    "opciones": [
+      { "id": "a", "texto": "Terminar rápido el enrollado y recién ahí avisar.", "correcta": false },
+      { "id": "b", "texto": "Cortar, tomar agua y avisar al supervisor.", "correcta": true },
+      { "id": "c", "texto": "Seguir: el mareo se pasa caminando.", "correcta": false }
+    ],
+    "explicacion": "Mareo y dolor de cabeza al sol son motivo para cortar y avisar. No se completa el cierre 'un poco más'."
+  },
+  {
+    "id": "ord-06",
+    "riesgoId": "calor-jornada",
+    "enunciado": "Falta agua en el pad y el recorrido de cierre es al sol. ¿Cuándo arranca?",
+    "opciones": [
+      { "id": "a", "texto": "Cuando hay agua a mano.", "correcta": true },
+      { "id": "b", "texto": "Igual: el agua se busca al final.", "correcta": false },
+      { "id": "c", "texto": "Si el turno que entra ya está en camino, se arranca sin agua.", "correcta": false }
+    ],
+    "explicacion": "El agua está antes del recorrido. Apurar el cierre no reemplaza ese control."
+  }
+]

@@ -30,6 +30,10 @@ export async function apiPost(path, payload) {
 
 const inflight = new Map();
 
+export function clearPendingQuizzes() {
+  inflight.clear();
+}
+
 export function startQuiz(body) {
   const key = JSON.stringify(body);
   const existing = inflight.get(key);

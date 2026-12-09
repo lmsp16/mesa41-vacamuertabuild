@@ -6,72 +6,84 @@ import { TimerRing } from "./TimerRing.jsx";
 import { createQuizTimer } from "./timer.js";
 import { BigButton, Chip, ErrorState, LoadingState, Screen, maxCriticidad } from "./ui.jsx";
 
+export function RoleSwitch({ role, onChange }) {
+  const base = "min-h-12 flex-1 rounded-xl px-3 text-sm font-semibold";
+  return (
+    <div className="flex gap-1 rounded-2xl bg-[#23281a] p-1" role="group" aria-label="Rol">
+      <button
+        type="button"
+        aria-pressed={role === "worker"}
+        className={`${base} ${role === "worker" ? "bg-[#e2b340] text-[#14160f]" : "text-[#f6f3ea]"}`}
+        onClick={() => onChange("worker")}
+      >
+        Operario
+      </button>
+      <button
+        type="button"
+        aria-pressed={role === "hse"}
+        className={`${base} ${role === "hse" ? "bg-[#e2b340] text-[#14160f]" : "text-[#f6f3ea]"}`}
+        onClick={() => onChange("hse")}
+      >
+        Referente HSE
+      </button>
+    </div>
+  );
+}
+
+function legajoDigits(value) {
+  return value.replace(/\D/g, "").slice(0, 8);
+}
+
 const LIGHT = {
   verde: { label: "Verde", className: "bg-[#3d9a5f]" },
   amarillo: { label: "Amarillo", className: "bg-[#e2b340] text-[#14160f]" },
   rojo: { label: "Rojo", className: "bg-[#d4534a]" },
 };
 
-export function Inicio({ loading, error, operarios, demo, onRetry, onElegir, onManual, onDemo }) {
-  const [nombre, setNombre] = useState("");
-  const [empresa, setEmpresa] = useState("");
+export function Inicio({ loading, error, legajoInicial, role, onRole, onRetry, onContinue }) {
+  const [legajo, setLegajo] = useState(legajoInicial);
   if (loading) {
-    return <LoadingState text="Cargando operarios…" />;
+    return <LoadingState text="Cargando…" />;
   }
   if (error) {
     return <ErrorState text={error} onRetry={onRetry} />;
   }
-  const demoReady = demo.operario !== "" && demo.contratista !== "" && demo.tareaId !== "";
   return (
     <Screen>
+      <RoleSwitch role={role} onChange={onRole} />
       <Home />
-      {demoReady ? (
-        <BigButton tone="gold" onClick={onDemo}>
-          {`Empezar: ${demo.operario}`}
-        </BigButton>
-      ) : null}
-      <div className="flex flex-col gap-3">
-        {operarios.map((operario) => (
-          <BigButton key={operario.id} onClick={() => onElegir(operario)}>
-            {`${operario.nombre} · ${operario.contratista}`}
-          </BigButton>
-        ))}
-      </div>
       <form
         className="flex flex-col gap-3"
+        autoComplete="off"
         onSubmit={(event) => {
           event.preventDefault();
-          if (nombre.trim() === "" || empresa.trim() === "") {
+          if (legajo === "") {
             return;
           }
-          onManual({ operario: nombre.trim(), contratista: empresa.trim() });
+          onContinue(legajo);
         }}
       >
         <label className="flex flex-col gap-2 text-sm">
-          Nombre
+          Legajo
           <input
             className="min-h-16 rounded-2xl bg-[#23281a] px-4 text-lg"
-            value={nombre}
-            onChange={(event) => setNombre(event.target.value)}
-            placeholder="Nombre"
+            inputMode="numeric"
+            autoComplete="off"
+            name="legajo"
+            value={legajo}
+            onChange={(event) => setLegajo(legajoDigits(event.target.value))}
+            placeholder="Número de legajo"
           />
         </label>
-        <label className="flex flex-col gap-2 text-sm">
-          Contratista
-          <input
-            className="min-h-16 rounded-2xl bg-[#23281a] px-4 text-lg"
-            value={empresa}
-            onChange={(event) => setEmpresa(event.target.value)}
-            placeholder="Contratista"
-          />
-        </label>
-        <BigButton tone="gold" submit disabled={nombre.trim() === "" || empresa.trim() === ""}>
-          Continuar
+        <BigButton tone="gold" submit disabled={legajo === ""}>
+          Elegir tarea
         </BigButton>
       </form>
-      <a className="text-center text-[#e2b340]" href="/reporte">
-        Reporte de la empresa
-      </a>
+      {role === "hse" ? (
+        <a className="text-center text-[#e2b340]" href="/reporte">
+          Reporte de la empresa
+        </a>
+      ) : null}
       <p className="text-sm text-[#f6f3ea]/55">Vaca Muerta Build</p>
     </Screen>
   );
@@ -93,6 +105,13 @@ function TaskMark({ id }) {
       </svg>
     );
   }
+  if (id === "orden-y-limpieza") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <path fill="none" stroke="currentColor" strokeWidth="1.8" d="M4 18h16M7 18V8h10v10M9 8V5h6v3" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
       <path fill="none" stroke="currentColor" strokeWidth="1.8" d="M12 3c2 4 6 6 6 10a6 6 0 1 1-12 0c0-4 4-6 6-10z" />
@@ -100,7 +119,7 @@ function TaskMark({ id }) {
   );
 }
 
-export function Tareas({ loading, error, tasks, onRetry, onElegir }) {
+export function Tareas({ loading, error, tasks, legajo, onRetry, onElegir, onCambiar }) {
   if (loading) {
     return <LoadingState text="Cargando tareas…" />;
   }
@@ -109,6 +128,10 @@ export function Tareas({ loading, error, tasks, onRetry, onElegir }) {
   }
   return (
     <Screen>
+      <button type="button" className="min-h-12 text-left text-lg text-[#e2b340]" onClick={onCambiar}>
+        Cambiar legajo
+      </button>
+      <p className="text-sm text-[#f6f3ea]/70">{`Legajo ${legajo}`}</p>
       <h2 className="text-3xl font-semibold">Elegir tarea</h2>
       <div className="flex flex-col gap-3">
         {tasks.map((task, index) => (
@@ -293,7 +316,7 @@ export function Quiz({ pregunta, index, total, durationMs, correccion, enviando,
   );
 }
 
-export function Resultado({ loading, error, result, onRetry }) {
+export function Resultado({ loading, error, result, onRetry, showReport }) {
   if (loading) {
     return <LoadingState text="Cargando el resultado…" />;
   }
@@ -334,9 +357,11 @@ export function Resultado({ loading, error, result, onRetry }) {
         <h3 className="text-lg font-semibold">Feedback</h3>
         <p className="mt-2">{result.feedback || result.feedbackError}</p>
       </div>
-      <a className="text-center text-[#e2b340]" href={`/reporte?contratista=${encodeURIComponent(result.contratista)}`}>
-        Ver el reporte de la contratista
-      </a>
+      {showReport ? (
+        <a className="text-center text-[#e2b340]" href={`/reporte?contratista=${encodeURIComponent(result.contratista)}`}>
+          Ver el reporte de la contratista
+        </a>
+      ) : null}
     </Screen>
   );
 }
@@ -354,7 +379,13 @@ function cellClass(porcentaje) {
   return "bg-[#d4534a]";
 }
 
-export function ReporteView({ data, contratista, onContratista }) {
+function taskHasScores(task, filas) {
+  return task.riesgos.some((riesgo) =>
+    filas.some((fila) => fila.celdas.some((cell) => cell.riesgoId === riesgo.riesgoId && cell.porcentaje !== null)),
+  );
+}
+
+export function ReporteView({ data, contratista, onContratista, role, onRole }) {
   const tasks = [];
   for (const riesgo of data.riesgos) {
     let group = tasks.find((item) => item.tareaId === riesgo.tareaId);
@@ -364,8 +395,10 @@ export function ReporteView({ data, contratista, onContratista }) {
     }
     group.riesgos.push(riesgo);
   }
+  const tasksWithScores = tasks.filter((task) => taskHasScores(task, data.filas));
   return (
     <Screen>
+      <RoleSwitch role={role} onChange={onRole} />
       <a className="text-[#e2b340]" href="/">
         Inicio
       </a>
@@ -399,7 +432,7 @@ export function ReporteView({ data, contratista, onContratista }) {
           <p className="text-2xl font-semibold">{data.resumen.enRojo}</p>
         </article>
       </div>
-      {tasks.map((task) => (
+      {tasksWithScores.map((task) => (
         <div key={task.tareaId} className="overflow-x-auto">
           <h3 className="mb-2 font-semibold">{task.tareaTitulo}</h3>
           <table className="min-w-max border-separate border-spacing-1 text-xs">
@@ -451,7 +484,7 @@ export function ReporteView({ data, contratista, onContratista }) {
   );
 }
 
-export function Reporte() {
+export function Reporte({ role, onRole }) {
   const initial = new URLSearchParams(window.location.search).get("contratista") ?? "";
   const [contratista, setContratista] = useState(initial);
   const [data, setData] = useState(null);
@@ -460,6 +493,11 @@ export function Reporte() {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (role !== "hse") {
+      setData(null);
+      setLoading(false);
+      return undefined;
+    }
     let active = true;
     setLoading(true);
     const query = contratista === "" ? "" : `?contratista=${encodeURIComponent(contratista)}`;
@@ -483,13 +521,26 @@ export function Reporte() {
     return () => {
       active = false;
     };
-  }, [contratista, attempt]);
+  }, [contratista, attempt, role]);
 
-  if (loading && !data) {
-    return <LoadingState text="Cargando el reporte…" />;
+  if (role !== "hse") {
+    return (
+      <Screen>
+        <RoleSwitch role={role} onChange={onRole} />
+        <a className="text-[#e2b340]" href="/">
+          Inicio
+        </a>
+        <h2 className="text-3xl font-semibold">Reporte</h2>
+        <p>El reporte de la cuadrilla lo ve el referente HSE.</p>
+      </Screen>
+    );
   }
+
   if (error && !data) {
     return <ErrorState text={error} onRetry={() => setAttempt((value) => value + 1)} />;
   }
-  return <ReporteView data={data} contratista={contratista} onContratista={setContratista} />;
+  if (loading || !data) {
+    return <LoadingState text="Cargando el reporte…" />;
+  }
+  return <ReporteView data={data} contratista={contratista} onContratista={setContratista} role={role} onRole={onRole} />;
 }
