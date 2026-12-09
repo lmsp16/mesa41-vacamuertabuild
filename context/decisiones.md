@@ -32,6 +32,10 @@ Registro de decisiones del equipo para Vaca Muerta Build. El proyecto vigente es
 | P24 | Face ID | Descartado para la demo. Queda como mejora futura. | Extra de la demo. | Decisión de Lucas. |
 | P25 | Fuente de las preguntas en la demo | Banco de preguntas de ejemplo + conocimiento general del modelo, a partir del ATS. | RAG en la demo. | Alcance de la mañana. |
 | P26 | RAG | Mejora futura: generar las preguntas a partir de la documentación propia de la empresa (procedimientos, ATS, lecciones aprendidas), citando la fuente. Va en el pitch. | — | Ata las preguntas a la norma interna de cada operadora y reduce respuestas discutibles del modelo. |
+| P27 | Banco y quiz | El quiz no llama al modelo. Toma 2 o 3 preguntas `approved` del banco, con al menos una `critica` si existe. Borradores y rechazadas no salen. La correcta sigue en el servidor. `npm run draft` pide 15 a 20 borradores por ATS, con `fuenteAts` copiada de un paso, un control o una descripción. HSE SME los aprueba en `/sme`. | Generar las preguntas mientras el operario lee los riesgos (P20). | El quiz tiene que abrir al toque, y una pregunta no llega al operario si HSE SME no la vio. |
+| P28 | Semáforo | Rojo si falla alguna pregunta `critica`. Amarillo si solo fallan preguntas normales. Verde si están todas bien. La misma función vale para el seed. El porcentaje se muestra y no pinta el color. | Verde ≥80% sin críticos, amarillo 60–80%, rojo <60% o un riesgo de criticidad alta fallado (P21). | La criticidad que importa es la de la pregunta que HSE SME marcó, no un corte de porcentaje. |
+| P29 | IA que no bloquea | `POST /api/answer` y `GET /api/result/:quizId` devuelven puntaje y semáforo sin esperar al modelo. El texto va en `GET /api/result/:quizId/feedback`. El reporte espera igual. Tope 8 segundos, un solo intento, y un texto fijo en español si falla. Un link de estudio caído deja un warning y el servidor arranca. | Timeout de 60 segundos y un reintento (el comportamiento anterior de `tryTwice`). Frenar el arranque si un link de estudio no responde. | En la sala el resultado tiene que verse enseguida. El modelo es un extra, no un candado. |
+| P30 | Rol HSE SME | El interruptor Operario / HSE SME queda en `localStorage`. `/sme` lista el banco, filtra por estado (borrador primero) y permite aprobar, rechazar y editar. El guardado es atómico y el proceso recarga ese banco. | Generar el rol de cero, o guardarlo solo en `sessionStorage`. | El interruptor ya estaba. La revisión tiene que sobrevivir un refresh y el próximo quiz tiene que ver lo aprobado. |
 
 ### Pendientes
 
@@ -39,7 +43,7 @@ Registro de decisiones del equipo para Vaca Muerta Build. El proyecto vigente es
 - [x] Face ID: descartado para la demo (P24).
 - [x] Averiguar el endpoint del servidor del modelo local y probar `GET /v1/models` (ver P22).
 - [x] Diseñar la app (ver [plan-primer-paso.md](plan-primer-paso.md)).
-- [ ] Validar con Gabriela las reglas del semáforo (P21) y el banco de preguntas.
+- [ ] Validar con Gabriela las reglas del semáforo (P28) y el banco aprobado.
 
 ## Historial: El ATS que escucha (descartado el 2026-12-08)
 

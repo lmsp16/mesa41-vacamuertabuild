@@ -1,7 +1,10 @@
 import express from "express";
 import path from "node:path";
+import { createBankService } from "./bankService.js";
 import { readDemoConfig, readQuestionMs } from "./config.js";
+import { LLM_TIMEOUT_MS } from "./constants.js";
 import { dataDir, loadContent } from "./content.js";
+import { CANNED_INSIGHTS, withDeadline } from "./deadline.js";
 import { httpError } from "./http.js";
 import { createQuizService } from "./quizService.js";
 import { buildReport, insightPayload } from "./report.js";
@@ -28,6 +31,7 @@ export function createApp({ webDist, content, llm, resultsPath, questionMs, demo
   const resolvedResultsPath = resultsPath === undefined ? path.join(dataDir, "results.json") : resultsPath;
   const resolvedLlm = llm === undefined ? null : llm;
   const store = createStore(resolvedResultsPath);
+  const bank = createBankService(resolvedContent);
   const quizzes = createQuizService({
     content: resolvedContent,
     llm: resolvedLlm,
@@ -38,7 +42,12 @@ export function createApp({ webDist, content, llm, resultsPath, questionMs, demo
   const app = express();
   app.use(express.json({ limit: "32kb" }));
   app.use((req, res, next) => {
-    if (req.path === "/api/quiz" || req.path === "/api/answer" || req.path.startsWith("/api/result/")) {
+    if (
+      req.path === "/api/quiz" ||
+      req.path === "/api/answer" ||
+      req.path.startsWith("/api/result/") ||
+      req.path.startsWith("/api/sme/")
+    ) {
       res.on("finish", () => {
         console.log(`api ${req.method} ${req.originalUrl} ${res.statusCode}`);
       });
@@ -101,9 +110,33 @@ export function createApp({ webDist, content, llm, resultsPath, questionMs, demo
     }
   });
 
+  app.get("/api/result/:quizId/feedback", async (req, res, next) => {
+    try {
+      res.status(200).json(await quizzes.feedback(req.params.quizId));
+    } catch (error) {
+      next(error);
+    }
+  });
+
   app.get("/api/result/:quizId", async (req, res, next) => {
     try {
       res.status(200).json(await quizzes.result(req.params.quizId));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get("/api/sme/bank/:tareaId", (req, res, next) => {
+    try {
+      res.status(200).json({ preguntas: bank.list(req.params.tareaId) });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.patch("/api/sme/bank/:tareaId/:preguntaId", async (req, res, next) => {
+    try {
+      res.status(200).json(await bank.patch(req.params.tareaId, req.params.preguntaId, req.body ?? {}));
     } catch (error) {
       next(error);
     }
@@ -126,9 +159,9 @@ export function createApp({ webDist, content, llm, resultsPath, questionMs, demo
         insightsError = "La IA no está configurada.";
       } else {
         try {
-          insights = await resolvedLlm.writeReportInsights(payload);
+          insights = await withDeadline(resolvedLlm.writeReportInsights(payload), LLM_TIMEOUT_MS);
         } catch {
-          insightsError = "No se pudo redactar la recomendación.";
+          insights = CANNED_INSIGHTS;
         }
       }
       res.status(200).json({ ...report, insights, insightsError });

@@ -24,7 +24,7 @@ export function RoleSwitch({ role, onChange }) {
         className={`${base} ${role === "hse" ? "bg-[#e2b340] text-[#14160f]" : "text-[#f6f3ea]"}`}
         onClick={() => onChange("hse")}
       >
-        Referente HSE
+        HSE SME
       </button>
     </div>
   );
@@ -40,7 +40,7 @@ const LIGHT = {
   rojo: { label: "Rojo", className: "bg-[#d4534a]" },
 };
 
-export function Inicio({ loading, error, legajoInicial, role, onRole, onRetry, onContinue }) {
+export function Inicio({ loading, error, legajoInicial, role, onRole, onRetry, onContinue, demoOperario, onDemo }) {
   const [legajo, setLegajo] = useState(legajoInicial);
   if (loading) {
     return <LoadingState text="Cargando…" />;
@@ -79,6 +79,14 @@ export function Inicio({ loading, error, legajoInicial, role, onRole, onRetry, o
           Elegir tarea
         </BigButton>
       </form>
+      {demoOperario !== "" && role === "worker" ? (
+        <BigButton tone="gold" onClick={onDemo}>{`Empezar: ${demoOperario}`}</BigButton>
+      ) : null}
+      {role === "hse" ? (
+        <a className="text-center text-[#e2b340]" href="/sme">
+          Revisar preguntas
+        </a>
+      ) : null}
       {role === "hse" ? (
         <a className="text-center text-[#e2b340]" href="/reporte">
           Reporte de la empresa
@@ -166,7 +174,7 @@ export function Riesgos({ tarea, loading, error, onReady, onBack }) {
     <Screen
       footer={
         <div className="flex flex-col gap-3">
-          {loading ? <p>Armando las preguntas…</p> : null}
+          {loading ? <p>Abriendo el quiz…</p> : null}
           {error ? <p className="text-[#ffb0a8]">{error}</p> : null}
           <BigButton tone="gold" disabled={loading} onClick={onReady}>
             Estoy listo
@@ -316,7 +324,38 @@ export function Quiz({ pregunta, index, total, durationMs, correccion, enviando,
   );
 }
 
-export function Resultado({ loading, error, result, onRetry, showReport }) {
+export function Resultado({ loading, error, result, onRetry }) {
+  const [feedback, setFeedback] = useState("");
+  const [feedbackPending, setFeedbackPending] = useState(true);
+
+  useEffect(() => {
+    if (!result?.quizId) {
+      return undefined;
+    }
+    let active = true;
+    setFeedback("");
+    setFeedbackPending(true);
+    apiGet(`/api/result/${result.quizId}/feedback`)
+      .then((body) => {
+        if (active) {
+          setFeedback(typeof body.texto === "string" ? body.texto : "");
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setFeedback("No se pudo cargar el feedback.");
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setFeedbackPending(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [result]);
+
   if (loading) {
     return <LoadingState text="Cargando el resultado…" />;
   }
@@ -344,6 +383,13 @@ export function Resultado({ loading, error, result, onRetry, showReport }) {
           {result.riesgosARevisar.map((riesgo) => (
             <li key={riesgo.riesgoId} className="rounded-2xl bg-[#23281a] p-4">
               <p className="font-semibold">{riesgo.nombre}</p>
+              {Array.isArray(riesgo.fuentes)
+                ? riesgo.fuentes.map((fuente, fuenteIndex) => (
+                    <p key={`${riesgo.riesgoId}-${fuenteIndex}`} className="mt-2 text-sm text-[#f6f3ea]/80">
+                      {fuente}
+                    </p>
+                  ))
+                : null}
               {riesgo.recurso ? (
                 <a className="mt-2 inline-block text-[#e2b340] underline" href={riesgo.recurso.url} target="_blank" rel="noreferrer">
                   {riesgo.recurso.titulo}
@@ -355,13 +401,11 @@ export function Resultado({ loading, error, result, onRetry, showReport }) {
       </div>
       <div className="rounded-2xl bg-[#23281a] p-4">
         <h3 className="text-lg font-semibold">Feedback</h3>
-        <p className="mt-2">{result.feedback || result.feedbackError}</p>
+        <p className="mt-2">{feedbackPending ? "Escribiendo feedback..." : feedback}</p>
       </div>
-      {showReport ? (
-        <a className="text-center text-[#e2b340]" href={`/reporte?contratista=${encodeURIComponent(result.contratista)}`}>
-          Ver el reporte de la contratista
-        </a>
-      ) : null}
+      <a className="text-center text-[#e2b340]" href={`/reporte?contratista=${encodeURIComponent(result.contratista)}`}>
+        Ver el reporte de la contratista
+      </a>
     </Screen>
   );
 }
@@ -531,7 +575,7 @@ export function Reporte({ role, onRole }) {
           Inicio
         </a>
         <h2 className="text-3xl font-semibold">Reporte</h2>
-        <p>El reporte de la cuadrilla lo ve el referente HSE.</p>
+        <p>El reporte de la cuadrilla lo ve HSE SME.</p>
       </Screen>
     );
   }

@@ -4,6 +4,7 @@ import { createApp } from "../src/app.js";
 import { buildReport, insightPayload } from "../src/report.js";
 import { CONTRATISTA_B, RECENT_FROM } from "../scripts/seed.js";
 import { dataDir, loadContent } from "../src/content.js";
+import { CANNED_INSIGHTS } from "../src/deadline.js";
 
 const tasks = [
   {
@@ -125,8 +126,8 @@ describe("reporte", () => {
     const response = await request(app).get("/api/report");
     expect(response.status).toBe(200);
     expect(response.body.resumen.promedio).toBe(75);
-    expect(response.body.insights).toBeNull();
-    expect(response.body.insightsError).toBe("No se pudo redactar la recomendación.");
+    expect(response.body.insights).toBe(CANNED_INSIGHTS);
+    expect(response.body.insightsError).toBeNull();
   });
 
   it("planta que la contratista B falla altura y que los ingresos recientes fallan más", () => {

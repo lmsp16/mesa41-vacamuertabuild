@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGet, apiPost, clearPendingQuizzes, startQuiz } from "./api.js";
 import { readRole, writeRole } from "./role.js";
+import { Sme } from "./Sme.jsx";
 import { Inicio, Quiz, Reporte, Resultado, Riesgos, Tareas } from "./screens.jsx";
 
 function readQuery() {
@@ -177,6 +178,22 @@ function Flujo({ role, onRole }) {
         legajoInicial={legajoInicial}
         role={role}
         onRole={onRole}
+        demoOperario={
+          config?.demo.operario && config?.demo.contratista && tasks.some((task) => task.id === config.demo.tareaId)
+            ? config.demo.operario
+            : ""
+        }
+        onDemo={() => {
+          const task = tasks.find((item) => item.id === config.demo.tareaId);
+          if (!task) {
+            return;
+          }
+          resetFlow();
+          setOperario(config.demo.operario);
+          setContratista(config.demo.contratista);
+          setTarea(task);
+          setScreen("riesgos");
+        }}
         onRetry={() => setAttempt((value) => value + 1)}
         onContinue={(legajo) => {
           resetFlow();
@@ -269,19 +286,21 @@ function Flujo({ role, onRole }) {
       loading={resultLoading}
       error={resultError}
       result={result}
-      showReport={role === "hse"}
       onRetry={() => setResultAttempt((value) => value + 1)}
     />
   );
 }
 
 export function App() {
-  const [role, setRole] = useState(() => readRole(window.sessionStorage));
+  const [role, setRole] = useState(() => readRole(window.localStorage));
   const onRole = useCallback((next) => {
-    writeRole(window.sessionStorage, next);
+    writeRole(window.localStorage, next);
     setRole(next);
   }, []);
   const path = window.location.pathname;
+  if (path === "/sme" || path.startsWith("/sme/")) {
+    return <Sme role={role} onRole={onRole} />;
+  }
   if (path === "/reporte" || path.startsWith("/reporte/")) {
     return <Reporte role={role} onRole={onRole} />;
   }

@@ -1,9 +1,11 @@
 import { randomUUID } from "node:crypto";
+import { LLM_TIMEOUT_MS } from "./constants.js";
+import { cannedFeedback, withDeadline } from "./deadline.js";
 import { httpError } from "./http.js";
-import { cloneQuestion, gradeAnswer, presentResult, toClientQuestion, withShuffledOptions } from "./quiz.js";
+import { gradeAnswer, pickApprovedQuestions, presentResult, toClientQuestion, withShuffledOptions } from "./quiz.js";
 import { buildFeedbackInput, scoreQuiz, trafficLight } from "./scoring.js";
 
-async function finishSession({ session, content, llm, store }) {
+async function finishSession({ session, content, store }) {
   const task = content.tasks.find((item) => item.id === session.tareaId);
   if (!task) {
     throw httpError(404, "Tarea no encontrada.");
@@ -13,41 +15,21 @@ async function finishSession({ session, content, llm, store }) {
     return {
       riesgoId: question.riesgoId,
       correcta: answer ? answer.correcta : false,
+      critica: question.critica === true,
+      fuenteAts: question.fuenteAts,
     };
   });
   const scored = scoreQuiz(items);
-  const detailed = scored.porRiesgo.map((row) => {
-    const riesgo = task.riesgos.find((item) => item.id === row.riesgoId);
-    return {
-      riesgoId: row.riesgoId,
-      aciertos: row.aciertos,
-      total: row.total,
-      fallado: row.fallado,
-      nombre: riesgo ? riesgo.nombre : row.riesgoId,
-      criticidad: riesgo ? riesgo.criticidad : "baja",
-    };
-  });
-  const semaforo = trafficLight({
-    porcentaje: scored.porcentaje,
-    riesgos: detailed.map((row) => ({ criticidad: row.criticidad, fallado: row.fallado })),
-  });
-  const input = buildFeedbackInput({
-    tarea: task.titulo,
-    puntaje: scored.porcentaje,
-    semaforo,
-    riesgosFallados: detailed.filter((row) => row.fallado).map((row) => row.nombre),
-  });
-  let feedback = null;
-  let feedbackError = null;
-  if (llm) {
-    try {
-      feedback = await llm.writeFeedback(input);
-    } catch {
-      feedbackError = "No se pudo redactar el feedback.";
-    }
-  } else {
-    feedback = "El texto de la IA aparece cuando el modelo responde.";
-  }
+  const semaforo = trafficLight(items);
+  const porRiesgo = scored.porRiesgo.map((row) => ({
+    riesgoId: row.riesgoId,
+    aciertos: row.aciertos,
+    total: row.total,
+    fallado: row.fallado,
+    fuentes: items
+      .filter((item) => item.riesgoId === row.riesgoId && item.correcta === false && item.fuenteAts)
+      .map((item) => item.fuenteAts),
+  }));
   const result = {
     quizId: session.quizId,
     operario: session.operario,
@@ -55,14 +37,9 @@ async function finishSession({ session, content, llm, store }) {
     tareaId: session.tareaId,
     puntaje: scored.porcentaje,
     semaforo,
-    porRiesgo: detailed.map((row) => ({
-      riesgoId: row.riesgoId,
-      aciertos: row.aciertos,
-      total: row.total,
-      fallado: row.fallado,
-    })),
-    feedback,
-    feedbackError,
+    porRiesgo,
+    feedback: null,
+    feedbackError: null,
     creado: new Date().toISOString(),
   };
   await store.saveResult(result);
@@ -77,7 +54,47 @@ export function resolveIdentity(operarios, operario, contratista) {
   return { operario: match.legajo, contratista: match.contratista };
 }
 
+async function loadStoredResult(store, quizId) {
+  const saved = await store.readResults();
+  return saved.find((item) => item.quizId === quizId) ?? null;
+}
+
 export function createQuizService({ content, llm, store, questionMs, random }) {
+  const feedbackJobs = new Map();
+
+  async function writeFeedback(quizId) {
+    const session = store.getSession(quizId);
+    if (session && !session.result) {
+      throw httpError(409, "El quiz todavía no está completo.");
+    }
+    const result = session?.result ?? (await loadStoredResult(store, quizId));
+    if (!result) {
+      throw httpError(404, "Quiz no encontrado.");
+    }
+    if (result.feedback) {
+      return { texto: result.feedback };
+    }
+    const presented = presentResult(result, content.tasks);
+    const input = buildFeedbackInput({
+      tarea: presented.tareaTitulo,
+      puntaje: presented.puntaje,
+      semaforo: presented.semaforo,
+      riesgosFallados: presented.riesgosARevisar.map((row) => row.nombre),
+    });
+    let texto = cannedFeedback(result.semaforo);
+    if (llm) {
+      try {
+        texto = await withDeadline(llm.writeFeedback(input), LLM_TIMEOUT_MS);
+      } catch {
+        texto = cannedFeedback(result.semaforo);
+      }
+    }
+    result.feedback = texto;
+    result.feedbackError = null;
+    await store.updateResult(quizId, { feedback: texto, feedbackError: null });
+    return { texto };
+  }
+
   return {
     async start({ operario, contratista, tareaId }) {
       const task = content.tasks.find((item) => item.id === tareaId) ?? null;
@@ -86,19 +103,11 @@ export function createQuizService({ content, llm, store, questionMs, random }) {
         throw httpError(404, "Tarea no encontrada.");
       }
       const identity = resolveIdentity(content.operarios, operario, contratista);
-      const pack = llm
-        ? await llm.generateQuestions(task, bank)
-        : {
-            questions: bank.map((question) => cloneQuestion(question)),
-            source: "bank",
-            validated: true,
-            latencyMs: 0,
-            errorName: null,
-          };
-      if (pack.questions.length === 0) {
-        throw httpError(500, "No hay preguntas para esta tarea.");
+      const picked = pickApprovedQuestions(bank, random);
+      if (picked.length < 2) {
+        throw httpError(500, "No hay preguntas aprobadas para esta tarea.");
       }
-      const questions = pack.questions.map((question) => withShuffledOptions(question, random));
+      const questions = picked.map((question) => withShuffledOptions(question, random));
       const quizId = randomUUID();
       store.putSession({
         quizId,
@@ -138,13 +147,15 @@ export function createQuizService({ content, llm, store, questionMs, random }) {
       });
       const completa = session.answers.length === session.questions.length;
       if (completa) {
-        session.result = await finishSession({ session, content, llm, store });
+        session.result = await finishSession({ session, content, store });
       }
       return {
         correcta: graded.correcta,
         explicacion: graded.explicacion,
         opcionCorrectaId: graded.opcionCorrectaId,
         completa,
+        puntaje: completa ? session.result.puntaje : null,
+        semaforo: completa ? session.result.semaforo : null,
       };
     },
     async result(quizId) {
@@ -161,6 +172,17 @@ export function createQuizService({ content, llm, store, questionMs, random }) {
         throw httpError(404, "Quiz no encontrado.");
       }
       return presentResult(found, content.tasks);
+    },
+    async feedback(quizId) {
+      const existing = feedbackJobs.get(quizId);
+      if (existing) {
+        return existing;
+      }
+      const job = writeFeedback(quizId).finally(() => {
+        feedbackJobs.delete(quizId);
+      });
+      feedbackJobs.set(quizId, job);
+      return job;
     },
   };
 }

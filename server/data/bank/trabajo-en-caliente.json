@@ -20,7 +20,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "La lectura de ahora manda, no el olor ni una medición vieja. Fuera del límite del permiso no hay arco ni corte."
+    "explicacion": "La lectura de ahora manda, no el olor ni una medición vieja. Fuera del límite del permiso no hay arco ni corte.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Si la lectura supera el límite del permiso, no se enciende: se ventila, se revisa el aislamiento y se vuelve a medir."
   },
   {
     "id": "cal-02",
@@ -48,7 +51,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "Sin explosímetro en condiciones no hay forma de saber el LEL. Oler, copiar el turno anterior o probar con llama no reemplazan la medición."
+    "explicacion": "Sin explosímetro en condiciones no hay forma de saber el LEL. Oler, copiar el turno anterior o probar con llama no reemplazan la medición.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Medición con explosímetro calibrado y en servicio, en el punto de trabajo, justo antes de encender."
   },
   {
     "id": "cal-03",
@@ -71,7 +77,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "Los anteojos claros no filtran el arco. Quien permanece al lado de la soldadura usa la protección visual de la tarea, o se aparta detrás de una pantalla."
+    "explicacion": "Los anteojos claros no filtran el arco. Quien permanece al lado de la soldadura usa la protección visual de la tarea, o se aparta detrás de una pantalla.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Pantalla para el resto de la cuadrilla. Los anteojos claros no sirven para mirar el arco."
   },
   {
     "id": "cal-04",
@@ -94,7 +103,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "El combustible se saca o se cubre, y el extintor tiene que estar donde está el arco. En la camioneta llega tarde."
+    "explicacion": "El combustible se saca o se cubre, y el extintor tiene que estar donde está el arco. En la camioneta llega tarde.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Extintor del tipo que corresponde, en el punto de trabajo y no en la camioneta."
   },
   {
     "id": "cal-05",
@@ -117,7 +129,10 @@
         "correcta": true
       }
     ],
-    "explicacion": "Cerrar de palabra no aísla la energía. Sin drenaje, despresurización, candado y tarjeta, el trabajo en caliente no empieza."
+    "explicacion": "Cerrar de palabra no aísla la energía. Sin drenaje, despresurización, candado y tarjeta, el trabajo en caliente no empieza.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Candado y tarjeta a nombre de quien hace el trabajo en caliente."
   },
   {
     "id": "cal-06",
@@ -140,7 +155,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "El viento de afuera no ventila el skid si el humo no sale. La tarea sigue cuando hay extracción o ventilación, no cuando el operario aguanta."
+    "explicacion": "El viento de afuera no ventila el skid si el humo no sale. La tarea sigue cuando hay extracción o ventilación, no cuando el operario aguanta.",
+    "status": "approved",
+    "critica": false,
+    "fuenteAts": "Ventilación o extracción del humo antes de seguir soldando adentro."
   },
   {
     "id": "cal-07",
@@ -168,6 +186,87 @@
         "correcta": false
       }
     ],
-    "explicacion": "El permiso vencido y el puesto del vigía vacío cortan el trabajo en caliente. El soldador no cubre las dos funciones, y el extintor no reemplaza al vigía."
+    "explicacion": "El permiso vencido y el puesto del vigía vacío cortan el trabajo en caliente. El soldador no cubre las dos funciones, y el extintor no reemplaza al vigía.",
+    "status": "approved",
+    "critica": false,
+    "fuenteAts": "Se sigue soldando cuando el permiso de fuego ya venció o cuando el vigía dejó el puesto."
+  },
+  {
+    "id": "draft-cal-01",
+    "riesgoId": "atmosfera-explosiva",
+    "enunciado": "Antes de encender, alguien huele la brida y dice que no hay hidrocarburo. ¿Alcanza?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, si el olor es el de siempre en el skid.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No. Hay que medir con el explosímetro.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sí, si la medición de la mañana estaba bien.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Oler la brida no reemplaza la medición en el punto de trabajo, justo antes de encender.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Oler la brida no reemplaza la medición."
+  },
+  {
+    "id": "draft-cal-02",
+    "riesgoId": "energia-no-aislada",
+    "enunciado": "Cerraron la válvula y avisaron por radio que nadie la abra. ¿Ya se puede cortar?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, con el aviso por radio alcanza.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No. Hace falta drenar, despresurizar y bloquear con candado y tarjeta.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sí, si la presión que queda es baja.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Cerrar la válvula y pedir que nadie la abra no es aislamiento.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Cerrar la válvula y pedir que nadie la abra no alcanza como aislamiento."
+  },
+  {
+    "id": "draft-cal-03",
+    "riesgoId": "permiso-y-vigia",
+    "enunciado": "El permiso de fuego sigue abierto, pero el vigía se fue a la camioneta. ¿Sigue el arco?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, el soldador mira de reojo y sigue.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No. Se apaga y se espera a reponer la condición.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sí, si el permiso todavía no venció.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Si el vigía se retira, se apaga. El soldador no cubre ese puesto.",
+    "status": "draft",
+    "critica": false,
+    "fuenteAts": "Si el vigía se retira o el permiso vence, se apaga y se espera a reponer la condición."
   }
 ]

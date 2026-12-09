@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { LLM_TIMEOUT_MS, MAX_QUIZ_QUESTIONS, MIN_BANK_QUESTIONS } from "./constants.js";
 import { cloneQuestion } from "./quiz.js";
-import { feedbackTextSchema, generatedBatchSchema } from "./schemas.js";
+import { draftQuestionSchema, feedbackTextSchema, generatedBatchSchema } from "./schemas.js";
 import { readLlmConfig } from "./config.js";
 
 export { readLlmConfig };
@@ -126,7 +126,35 @@ ${JSON.stringify(payload)}
 Devolvé JSON {"texto":"..."}.`;
 }
 
-async function complete(client, model, prompt) {
+function draftPrompt(ats, count) {
+  const lineas = [];
+  for (const paso of ats.pasos) {
+    lineas.push(`paso | ${paso}`);
+  }
+  for (const riesgo of ats.riesgos) {
+    lineas.push(`riesgo ${riesgo.id} | ${riesgo.criticidad} | ${riesgo.descripcion}`);
+    for (const control of riesgo.controles) {
+      lineas.push(`control ${riesgo.id} | ${control}`);
+    }
+  }
+  return `Sos instructor de HSE en un yacimiento de la cuenca neuquina. Armá ${count} preguntas de opción múltiple para el ATS "${ats.titulo}".
+
+Líneas del ATS. fuenteAts tiene que ser una copia textual de una de estas líneas (un paso, un control o la descripción de un riesgo), sin resumirla:
+${lineas.join("\n")}
+
+Usá solo estos riesgoId: ${ats.riesgos.map((riesgo) => riesgo.id).join(", ")}.
+Si la línea es de un riesgo de criticidad alta, critica es true. Si no, false.
+
+Devolvé solo un objeto JSON con la clave "preguntas".
+Cada pregunta tiene riesgoId, enunciado, explicacion, critica, fuenteAts y opciones (entre 2 y 4).
+Cada opción tiene id (a, b, c o d), texto y correcta (boolean).
+Exactamente una opción correcta, y tiene que ser la única defendible. Las otras son errores claros de campo.
+No uses distancias, tiempos ni porcentajes que no estén escritos en el ATS.
+Español rioplatense, frases cortas, jerga de locación.
+No incluyas puntajes ni el estado de la pregunta.`;
+}
+
+async function complete(client, model, prompt, maxTokens) {
   const response = await client.post("/chat/completions", {
     body: {
       model,
@@ -137,7 +165,7 @@ async function complete(client, model, prompt) {
       response_format: { type: "json_object" },
       chat_template_kwargs: { enable_thinking: false },
       temperature: 0.4,
-      max_tokens: 1800,
+      max_tokens: maxTokens,
     },
     timeout: LLM_TIMEOUT_MS,
   });
@@ -148,14 +176,6 @@ async function complete(client, model, prompt) {
     throw error;
   }
   return parseJsonObject(text);
-}
-
-async function tryTwice(fn) {
-  try {
-    return await fn();
-  } catch {
-    return fn();
-  }
 }
 
 function assignIds(questions) {
@@ -180,7 +200,7 @@ export function mixWithBank(generated, bank, minBank, maxQuiz) {
 }
 
 async function requestQuestions(client, model, ats) {
-  const json = await complete(client, model, questionsPrompt(ats));
+  const json = await complete(client, model, questionsPrompt(ats), 1800);
   const parsed = generatedBatchSchema.parse(json);
   const known = new Set(ats.riesgos.map((riesgo) => riesgo.id));
   const kept = parsed.preguntas.filter((question) => known.has(question.riesgoId));
@@ -197,7 +217,7 @@ export function createLlmService({ client, model, log }) {
     async generateQuestions(ats, bank) {
       const started = Date.now();
       try {
-        const kept = await tryTwice(() => requestQuestions(client, model, ats));
+        const kept = await requestQuestions(client, model, ats);
         const questions = mixWithBank(assignIds(kept), bank, MIN_BANK_QUESTIONS, MAX_QUIZ_QUESTIONS);
         const latencyMs = Date.now() - started;
         log(`llm generateQuestions latency_ms=${latencyMs} status=ok validated=true`);
@@ -217,7 +237,7 @@ export function createLlmService({ client, model, log }) {
     async writeFeedback(input) {
       const started = Date.now();
       try {
-        const json = await tryTwice(() => complete(client, model, feedbackPrompt(input)));
+        const json = await complete(client, model, feedbackPrompt(input), 1800);
         const parsed = feedbackTextSchema.parse(json);
         log(`llm writeFeedback latency_ms=${Date.now() - started} status=ok`);
         return parsed.texto;
@@ -229,7 +249,7 @@ export function createLlmService({ client, model, log }) {
     async writeReportInsights(payload) {
       const started = Date.now();
       try {
-        const json = await tryTwice(() => complete(client, model, insightsPrompt(payload)));
+        const json = await complete(client, model, insightsPrompt(payload), 1800);
         const parsed = feedbackTextSchema.parse(json);
         log(`llm writeReportInsights latency_ms=${Date.now() - started} status=ok`);
         return parsed.texto;
@@ -238,10 +258,33 @@ export function createLlmService({ client, model, log }) {
         throw error;
       }
     },
+    async draftQuestions(ats, count) {
+      const json = await complete(client, model, draftPrompt(ats, count), 4000);
+      const list = Array.isArray(json?.preguntas) ? json.preguntas : [];
+      const known = new Set(ats.riesgos.map((riesgo) => riesgo.id));
+      const kept = [];
+      for (const item of list) {
+        const parsed = draftQuestionSchema.safeParse(item);
+        if (!parsed.success || !known.has(parsed.data.riesgoId)) {
+          continue;
+        }
+        const riesgo = ats.riesgos.find((entry) => entry.id === parsed.data.riesgoId);
+        kept.push({
+          riesgoId: parsed.data.riesgoId,
+          enunciado: parsed.data.enunciado,
+          explicacion: parsed.data.explicacion,
+          opciones: parsed.data.opciones,
+          fuenteAts: parsed.data.fuenteAts,
+          critica: riesgo.criticidad === "alta",
+          status: "draft",
+        });
+      }
+      return kept.slice(0, count);
+    },
     async warmup() {
       const started = Date.now();
       try {
-        await complete(client, model, 'Devolvé {"ok":true}.');
+        await complete(client, model, 'Devolvé {"ok":true}.', 1800);
         log(`llm warmup latency_ms=${Date.now() - started} status=ok`);
       } catch (error) {
         log(`llm warmup latency_ms=${Date.now() - started} status=fallback error=${error.name}`);

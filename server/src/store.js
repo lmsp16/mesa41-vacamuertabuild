@@ -22,12 +22,16 @@ async function readResultFile(resultsPath) {
   return parsed.data;
 }
 
+export async function writeJsonAtomic(filePath, value) {
+  await mkdir(path.dirname(filePath), { recursive: true });
+  const tempPath = `${filePath}.tmp`;
+  await writeFile(tempPath, JSON.stringify(value, null, 2), "utf8");
+  await rm(filePath, { force: true });
+  await rename(tempPath, filePath);
+}
+
 async function writeResultFile(resultsPath, resultados) {
-  await mkdir(path.dirname(resultsPath), { recursive: true });
-  const tempPath = `${resultsPath}.tmp`;
-  await writeFile(tempPath, JSON.stringify(resultados, null, 2), "utf8");
-  await rm(resultsPath, { force: true });
-  await rename(tempPath, resultsPath);
+  await writeJsonAtomic(resultsPath, resultados);
 }
 
 export function createStore(resultsPath) {
@@ -55,6 +59,18 @@ export function createStore(resultsPath) {
         const all = await readResultFile(resultsPath);
         all.push(result);
         await writeResultFile(resultsPath, all);
+      });
+    },
+    updateResult(quizId, patch) {
+      return enqueue(async () => {
+        const all = await readResultFile(resultsPath);
+        const index = all.findIndex((item) => item.quizId === quizId);
+        if (index < 0) {
+          return;
+        }
+        all[index] = { ...all[index], ...patch };
+        const parsed = resultsFileSchema.parse(all);
+        await writeResultFile(resultsPath, parsed);
       });
     },
     readResults() {

@@ -15,21 +15,18 @@ describe("scoreQuiz y semáforo", () => {
     expect(scored.porcentaje).toBe(90);
     expect(scored.porRiesgo.find((row) => row.riesgoId === "crit")?.fallado).toBe(true);
     expect(
-      trafficLight({
-        porcentaje: scored.porcentaje,
-        riesgos: [
-          { criticidad: "baja", fallado: false },
-          { criticidad: "alta", fallado: true },
-        ],
-      }),
+      trafficLight([
+        { critica: false, correcta: true },
+        { critica: true, correcta: false },
+      ]),
     ).toBe("rojo");
   });
 
-  it("aplica los bordes del semáforo", () => {
-    expect(trafficLight({ porcentaje: 80, riesgos: [{ criticidad: "alta", fallado: false }] })).toBe("verde");
-    expect(trafficLight({ porcentaje: 60, riesgos: [{ criticidad: "media", fallado: true }] })).toBe("amarillo");
-    expect(trafficLight({ porcentaje: 59, riesgos: [{ criticidad: "baja", fallado: true }] })).toBe("rojo");
-    expect(trafficLight({ porcentaje: 80, riesgos: [{ criticidad: "alta", fallado: true }] })).toBe("rojo");
+  it("aplica la regla por pregunta crítica", () => {
+    expect(trafficLight([{ critica: true, correcta: true }, { critica: false, correcta: true }])).toBe("verde");
+    expect(trafficLight([{ critica: true, correcta: true }, { critica: false, correcta: false }])).toBe("amarillo");
+    expect(trafficLight([{ critica: false, correcta: false }])).toBe("amarillo");
+    expect(trafficLight([{ critica: true, correcta: false }])).toBe("rojo");
   });
 
   it("cuenta fuera de tiempo pasado el margen de 2 segundos", () => {

@@ -57,16 +57,7 @@ export function loadBank(dir, tasks) {
     if (new Set(ids).size !== ids.length) {
       throw new Error(`Banco ${name} tiene ids de pregunta repetidos.`);
     }
-    bank.set(
-      id,
-      questions.map((question) => ({
-        id: question.id,
-        riesgoId: question.riesgoId,
-        prompt: question.enunciado,
-        explicacion: question.explicacion,
-        opciones: question.opciones,
-      })),
-    );
+    bank.set(id, questions.map((question) => toRuntimeQuestion(question)));
   }
   for (const task of tasks) {
     const questions = bank.get(task.id);
@@ -103,6 +94,40 @@ export function loadSeed(dir) {
   return { operarios, resultados };
 }
 
+export function toRuntimeQuestion(question) {
+  return {
+    id: question.id,
+    riesgoId: question.riesgoId,
+    prompt: question.enunciado,
+    explicacion: question.explicacion,
+    opciones: question.opciones.map((opcion) => ({
+      id: opcion.id,
+      texto: opcion.texto,
+      correcta: opcion.correcta,
+    })),
+    status: question.status,
+    critica: question.critica,
+    fuenteAts: question.fuenteAts,
+  };
+}
+
+export function toStoredQuestion(question) {
+  return {
+    id: question.id,
+    riesgoId: question.riesgoId,
+    enunciado: question.prompt,
+    explicacion: question.explicacion,
+    opciones: question.opciones.map((opcion) => ({
+      id: opcion.id,
+      texto: opcion.texto,
+      correcta: opcion.correcta,
+    })),
+    status: question.status,
+    critica: question.critica,
+    fuenteAts: question.fuenteAts,
+  };
+}
+
 export function loadContent(dir) {
   const tasks = loadTasks(dir);
   const bank = loadBank(dir, tasks);
@@ -112,6 +137,7 @@ export function loadContent(dir) {
     bank,
     operarios: seed.operarios,
     seedResultados: seed.resultados,
+    dir,
   };
 }
 

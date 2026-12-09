@@ -20,7 +20,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "En la torre el amarre es continuo. Soltar el cabo para cambiar de pasarela es el momento en el que la caída de distinto nivel queda sin control."
+    "explicacion": "En la torre el amarre es continuo. Soltar el cabo para cambiar de pasarela es el momento en el que la caída de distinto nivel queda sin control.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Amarre continuo: no se suelta el cabo para cambiar de punto."
   },
   {
     "id": "alt-02",
@@ -48,7 +51,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "Un absorbedor que ya trabajó no vuelve a ofrecer la misma detención. El equipo se retira de servicio."
+    "explicacion": "Un absorbedor que ya trabajó no vuelve a ofrecer la misma detención. El equipo se retira de servicio.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Caída desde la torre, el mástil o la pasarela del equipo mientras el operario se desplaza o trabaja sin un anclaje continuo."
   },
   {
     "id": "alt-03",
@@ -71,7 +77,10 @@
         "correcta": true
       }
     ],
-    "explicacion": "Una llave que cae de la torre llega a la planchada con energía de sobra. La herramienta va asegurada y nadie trabaja debajo."
+    "explicacion": "Una llave que cae de la torre llega a la planchada con energía de sobra. La herramienta va asegurada y nadie trabaja debajo.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Zona de exclusión abajo, marcada y respetada durante la maniobra."
   },
   {
     "id": "alt-04",
@@ -94,7 +103,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "El arnés no convierte en segura una plataforma mal armada. Si falta baranda o el apoyo se mueve, la tarea en altura no arranca."
+    "explicacion": "El arnés no convierte en segura una plataforma mal armada. Si falta baranda o el apoyo se mueve, la tarea en altura no arranca.",
+    "status": "approved",
+    "critica": false,
+    "fuenteAts": "No se sube si falta una baranda o si el apoyo se mueve."
   },
   {
     "id": "alt-05",
@@ -117,7 +129,10 @@
         "correcta": true
       }
     ],
-    "explicacion": "Pasado el límite del procedimiento, el viento es motivo para suspender. Sacar el absorbedor deja la caída sin el control que la tarea pide."
+    "explicacion": "Pasado el límite del procedimiento, el viento es motivo para suspender. Sacar el absorbedor deja la caída sin el control que la tarea pide.",
+    "status": "approved",
+    "critica": false,
+    "fuenteAts": "Se suspende el trabajo en altura si el viento supera el límite del procedimiento de la tarea."
   },
   {
     "id": "alt-06",
@@ -140,7 +155,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "La distancia la fija el procedimiento, no el ojo ni el aspecto del cable. Si no se puede mantener, la tarea no arranca."
+    "explicacion": "La distancia la fija el procedimiento, no el ojo ni el aspecto del cable. Si no se puede mantener, la tarea no arranca.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Contacto o acercamiento del mástil, de una varilla o de una herramienta larga a una línea aérea del yacimiento."
   },
   {
     "id": "alt-07",
@@ -168,6 +186,87 @@
         "correcta": false
       }
     ],
-    "explicacion": "El equipo y el cable pueden estar energizados. Tocarlos, o tocarlos con otra pieza metálica, traslada el contacto a quien ayuda."
+    "explicacion": "El equipo y el cable pueden estar energizados. Tocarlos, o tocarlos con otra pieza metálica, traslada el contacto a quien ayuda.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Contacto o acercamiento del mástil, de una varilla o de una herramienta larga a una línea aérea del yacimiento."
+  },
+  {
+    "id": "draft-alt-01",
+    "riesgoId": "caida-distinto-nivel",
+    "enunciado": "Para pasar de un anclaje a otro en la torre, el operario suelta el cabo un segundo. ¿Está bien?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, si lo hace rápido y se vuelve a enganchar.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No. El amarre es continuo.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sí, si se agarra de la baranda mientras cambia.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "No se suelta el cabo para cambiar de punto. El amarre sigue puesto.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Amarre continuo: no se suelta el cabo para cambiar de punto."
+  },
+  {
+    "id": "draft-alt-02",
+    "riesgoId": "caida-objetos",
+    "enunciado": "En la pasarela van a usar una llave. ¿Cómo evita que caiga a la planchada?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Alcanza con dejarla en el piso de la pasarela.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Con portaherramientas o amarre de la herramienta.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "La sostiene un compañero de abajo con la mano.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Cada herramienta que se usa en altura va amarrada o en el portaherramientas.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Portaherramientas o amarre de cada herramienta que se usa en altura."
+  },
+  {
+    "id": "draft-alt-03",
+    "riesgoId": "viento-pad",
+    "enunciado": "El viento del pad ya superó el límite del procedimiento y queda gente en la torre. ¿Qué corresponde?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Seguir si cada uno se afirma mejor.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Suspender el trabajo en altura.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sacar el absorbedor para bajar más rápido.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Pasado el límite del procedimiento, el trabajo en altura se suspende.",
+    "status": "draft",
+    "critica": false,
+    "fuenteAts": "Se suspende el trabajo en altura si el viento supera el límite del procedimiento de la tarea."
   }
 ]

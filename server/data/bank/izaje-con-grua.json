@@ -20,7 +20,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "La traba evita que la eslinga se salga del gancho cuando la carga se mueve. Se cierra antes del despegue, no después."
+    "explicacion": "La traba evita que la eslinga se salga del gancho cuando la carga se mueve. Se cierra antes del despegue, no después.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Traba del gancho cerrada antes de que la carga despegue."
   },
   {
     "id": "iza-02",
@@ -48,7 +51,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "Soltar en el aire o antes de apoyar deja la pieza sin retención. El aparejo sale solo con la carga estable y sin tensión."
+    "explicacion": "Soltar en el aire o antes de apoyar deja la pieza sin retención. El aparejo sale solo con la carga estable y sin tensión.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "El aparejo se suelta solo con la pieza apoyada, estable y sin tensión en las eslingas."
   },
   {
     "id": "iza-03",
@@ -71,7 +77,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "La altura de la carga no habilita el paso. Si la pieza o un elemento se suelta, abajo no hay tiempo de salir."
+    "explicacion": "La altura de la carga no habilita el paso. Si la pieza o un elemento se suelta, abajo no hay tiempo de salir.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Zona bajo la carga y radio de giro vallados mientras dura el izaje."
   },
   {
     "id": "iza-04",
@@ -94,7 +103,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "Una costura abierta saca la eslinga de servicio. Bajar la carga o esconder el daño no le devuelve la capacidad."
+    "explicacion": "Una costura abierta saca la eslinga de servicio. Bajar la carga o esconder el daño no le devuelve la capacidad.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Un corte, un perno faltante o una costura abierta sacan el elemento de servicio."
   },
   {
     "id": "iza-05",
@@ -122,7 +134,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "El perno del grillete es parte del accesorio de izaje. Un bulón de la caja no está calificado para esa función."
+    "explicacion": "El perno del grillete es parte del accesorio de izaje. Un bulón de la caja no está calificado para esa función.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "No se reemplaza un perno de grillete con un bulón de la caja de herramientas."
   },
   {
     "id": "iza-06",
@@ -145,7 +160,10 @@
         "correcta": true
       }
     ],
-    "explicacion": "La tabla de carga y el apoyo de las patas definen si la grúa se queda adentro de su estabilidad. Ir más despacio no suma capacidad."
+    "explicacion": "La tabla de carga y el apoyo de las patas definen si la grúa se queda adentro de su estabilidad. Ir más despacio no suma capacidad.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "La grúa pierde estabilidad por suelo blando del pad, por viento, por falta de placas o por un radio y una carga que no cierran con la tabla."
   },
   {
     "id": "iza-07",
@@ -168,7 +186,10 @@
         "correcta": false
       }
     ],
-    "explicacion": "La pluma no tiene que entrar a la zona prohibida para recién frenar. Si el giro no cierra con el procedimiento, la maniobra se rehace."
+    "explicacion": "La pluma no tiene que entrar a la zona prohibida para recién frenar. Si el giro no cierra con el procedimiento, la maniobra se rehace.",
+    "status": "approved",
+    "critica": true,
+    "fuenteAts": "Si la pluma no puede completar el giro fuera de la distancia del procedimiento, la maniobra no se hace así."
   },
   {
     "id": "iza-08",
@@ -191,6 +212,165 @@
         "correcta": false
       }
     ],
-    "explicacion": "Sin señalero visible o sin radio, la orden no existe. La grúa se detiene hasta recuperar una sola señal clara."
+    "explicacion": "Sin señalero visible o sin radio, la orden no existe. La grúa se detiene hasta recuperar una sola señal clara.",
+    "status": "approved",
+    "critica": false,
+    "fuenteAts": "Si se pierde la visión o la radio, la grúa se detiene hasta recuperar la señal."
+  },
+  {
+    "id": "draft-iza-01",
+    "riesgoId": "caida-carga",
+    "enunciado": "La pieza es larga y el centro de gravedad no está en el medio. ¿Cómo se eslinga?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Con un solo ramal en la punta, para que el operador la vea.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Según el peso, el centro de gravedad y el ángulo de los ramales.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Igual que la maniobra anterior, sin mirar el centro de gravedad.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "El eslingado sale del peso, del centro de gravedad y del ángulo. No se copia a ojo.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Eslingado según el peso, el centro de gravedad y el ángulo de los ramales."
+  },
+  {
+    "id": "draft-iza-02",
+    "riesgoId": "persona-en-radio",
+    "enunciado": "Con la carga en el aire, un compañero entra al radio de giro a buscar una herramienta. ¿Qué corresponde?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Seguir despacio mientras el señalero lo mira.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Cortar la maniobra.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Que pase rápido y seguir con el izaje.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Si alguien entra a la zona, la maniobra se corta. No se negocia con la carga en el aire.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Si alguien entra a la zona, se corta la maniobra."
+  },
+  {
+    "id": "draft-iza-03",
+    "riesgoId": "vuelco-grua",
+    "enunciado": "El radio que pide la maniobra no cierra con la tabla de carga. El operador dice que igual entra. ¿Qué se hace?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Se iza igual y se anula el limitador para ganar radio.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No se iza.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Se saca una placa para acercar la grúa y se sigue.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La tabla de carga manda. Si el radio o el peso no cierran, no hay izaje.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "La tabla de carga manda: si el radio o el peso no cierran, no se iza."
+  },
+  {
+    "id": "draft-iza-04",
+    "riesgoId": "comunicacion-senalero",
+    "enunciado": "A mitad del giro se pierde la radio y el operador deja de ver al señalero. ¿Qué hace la grúa?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sigue con los gritos de la cuadrilla.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Se detiene hasta recuperar la señal.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Termina el giro despacio porque la carga ya está en el aire.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Sin visión o sin radio, la grúa para. Los gritos no reemplazan al señalero.",
+    "status": "draft",
+    "critica": false,
+    "fuenteAts": "Si se pierde la visión o la radio, la grúa se detiene hasta recuperar la señal."
+  },
+  {
+    "id": "draft-iza-05",
+    "riesgoId": "aparejo-danado",
+    "enunciado": "La eslinga tiene un corte chico y el izaje es liviano. ¿Se usa?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Sí, si el corte no llega a la mitad del ancho.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "No. Sale de servicio.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Sí, con un nudo por encima del corte.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "Un corte saca el elemento de servicio, aunque la carga sea liviana.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Un corte, un perno faltante o una costura abierta sacan el elemento de servicio."
+  },
+  {
+    "id": "draft-iza-06",
+    "riesgoId": "pluma-linea-electrica",
+    "enunciado": "En el giro, la pluma se acerca a la línea aérea del borde de la locación. ¿Quién mira esa línea?",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "El operador, de memoria, porque ya izó en ese pad.",
+        "correcta": false
+      },
+      {
+        "id": "b",
+        "texto": "Un señalero dedicado a la línea, además del de la carga.",
+        "correcta": true
+      },
+      {
+        "id": "c",
+        "texto": "Nadie: si no la toca, se puede acercar.",
+        "correcta": false
+      }
+    ],
+    "explicacion": "La línea tiene un señalero propio. No alcanza con la seña de la carga.",
+    "status": "draft",
+    "critica": true,
+    "fuenteAts": "Señalero dedicado a la línea, además de la seña de la carga."
   }
 ]

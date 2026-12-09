@@ -58,19 +58,10 @@ export function buildSeed(tasks) {
       const items = task.riesgos.map((riesgo) => ({
         riesgoId: riesgo.id,
         correcta: !failed.has(riesgo.id),
+        critica: riesgo.criticidad === "alta",
       }));
       const scored = scoreQuiz(items);
-      const porRiesgo = scored.porRiesgo.map((row) => {
-        const riesgo = task.riesgos.find((item) => item.id === row.riesgoId);
-        return {
-          ...row,
-          criticidad: riesgo.criticidad,
-        };
-      });
-      const semaforo = trafficLight({
-        porcentaje: scored.porcentaje,
-        riesgos: porRiesgo.map((row) => ({ criticidad: row.criticidad, fallado: row.fallado })),
-      });
+      const semaforo = trafficLight(items);
       const creado = new Date(Date.UTC(2026, 10, 1, 12, 0, 0) + index * 60 * 60 * 1000).toISOString();
       index += 1;
       resultados.push({
@@ -80,7 +71,7 @@ export function buildSeed(tasks) {
         tareaId: task.id,
         puntaje: scored.porcentaje,
         semaforo,
-        porRiesgo: porRiesgo.map((row) => ({
+        porRiesgo: scored.porRiesgo.map((row) => ({
           riesgoId: row.riesgoId,
           aciertos: row.aciertos,
           total: row.total,

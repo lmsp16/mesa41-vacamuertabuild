@@ -35,7 +35,11 @@ const webDist = serveWeb
   : null;
 
 const content = loadContent(dataDir);
-await verifyStudyUrls(content.tasks, fetch);
+try {
+  await verifyStudyUrls(content.tasks, fetch);
+} catch (error) {
+  console.warn(`Study links warning: ${error.message}`);
+}
 const app = createApp({
   webDist,
   content,

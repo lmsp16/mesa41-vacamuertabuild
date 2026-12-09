@@ -1,13 +1,24 @@
-// 80 belongs to green (>= 80). Yellow is 60 inclusive up to, but not including, 80.
-export function trafficLight({ porcentaje, riesgos }) {
-  const failedCritical = riesgos.some((riesgo) => riesgo.criticidad === "alta" && riesgo.fallado);
-  if (porcentaje < 60 || failedCritical) {
+// Rojo: falló alguna pregunta crítica. Amarillo: falló solo preguntas normales. Verde: todas bien.
+export function trafficLight(items) {
+  let missedCritica = false;
+  let missedNormal = false;
+  for (const item of items) {
+    if (item.correcta === true) {
+      continue;
+    }
+    if (item.critica === true) {
+      missedCritica = true;
+    } else {
+      missedNormal = true;
+    }
+  }
+  if (missedCritica) {
     return "rojo";
   }
-  if (porcentaje >= 80) {
-    return "verde";
+  if (missedNormal) {
+    return "amarillo";
   }
-  return "amarillo";
+  return "verde";
 }
 
 export function scoreQuiz(items) {

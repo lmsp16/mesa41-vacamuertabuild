@@ -35,20 +35,21 @@ flowchart TD
   E --> F[La contratista ve a quién capacitar y en qué]
 ```
 
-1. El operario elige su nombre o lo escribe, con la contratista.
-2. Elige la tarea. En la demo hay tres ATS sintéticos: trabajo en altura, izaje con grúa móvil y trabajo en caliente.
-3. Lee riesgos, criticidad y controles. Ahí, en paralelo, el servidor arma las preguntas.
-4. Responde de a una. Opciones grandes, pensadas para guantes. 20 segundos por pregunta. Si no llega, cuenta como incorrecta.
-5. Ve el resultado: porcentaje, semáforo, riesgos a repasar con un link de estudio, y un texto corto.
-6. La contratista abre el reporte: promedios por riesgo, quién está en rojo, a quién capacitar primero, y una recomendación escrita sobre esos números.
+1. HSE SME abre `/sme`, revisa los borradores del banco y aprueba los que sirven. Cada pregunta muestra la línea del ATS de la que sale.
+2. El operario elige su legajo, o usa el botón de la demo.
+3. Elige la tarea. En la demo hay tres ATS sintéticos: trabajo en altura, izaje con grúa móvil y trabajo en caliente.
+4. Lee riesgos, criticidad y controles. El quiz no espera a la IA: sale de las preguntas ya aprobadas.
+5. Responde 2 o 3 preguntas, siempre con al menos una crítica si el banco la tiene. Opciones grandes, pensadas para guantes. 20 segundos por pregunta. Si no llega, cuenta como incorrecta. La respuesta correcta no viaja en el quiz.
+6. Ve al toque el puntaje, el semáforo y los riesgos a repasar, con la línea del ATS citada. El texto de la IA llega después, o un texto fijo si pasan 8 segundos.
+7. La contratista abre el reporte: promedios por riesgo, quién está en rojo, a quién capacitar primero, y una recomendación. Esa recomendación también espera como máximo 8 segundos.
 
-Semáforo, supuesto del equipo a validar con Gabriela:
+Semáforo, según la marca `critica` de la pregunta:
 
 | Color | Regla |
 |---|---|
-| Verde | 80% o más, y ningún riesgo crítico fallado |
-| Amarillo | Entre 60% y 80% |
-| Rojo | Menos de 60%, o al menos un riesgo crítico fallado |
+| Verde | Todas las preguntas bien |
+| Amarillo | Falló solo preguntas normales |
+| Rojo | Falló alguna pregunta crítica |
 
 La app recomienda hablar con el supervisor. No impide arrancar.
 
@@ -60,7 +61,7 @@ Reloj de la sala: **20 segundos de problema, 80 de demo, 20 de piloto.** Despué
 "Con la rotación de la cuenca, nadie garantiza que el operario conozca los riesgos de la tarea que va a hacer. Hoy eso casi no se mide antes de empezar. Primer Paso lo mide en el teléfono, y le dice a la contratista a quién capacitar."
 
 **80" · Demo. Un solo usuario.**  
-Ramiro Quiroga, Andes Servicios Petroleros, izaje con grúa. Un toque en `Empezar`. Riesgos del ATS. Preguntas con reloj. Un riesgo crítico mal contestado. Resultado en rojo, con el link de estudio. Cortar al reporte de Andes: la fila de Ramiro está ahí, junto al hueco de la cuadrilla.
+HSE SME abre `/sme` y aprueba un borrador de izaje: se ve la línea del ATS. Cambia el rol a Operario. Un toque en `Empezar: Ramiro Quiroga`. Tres preguntas. Una crítica mal contestada. Resultado en rojo, con esa línea del ATS citada. El feedback de la IA carga después, o el texto fijo si tarda. `Ver el reporte de la contratista`.
 
 **20" · Piloto.**  
 "Lo probamos con tres ATS sintéticos y operarios inventados, revisados con la experiencia de Gabriela. En campo falta correrlo una semana con los ATS reales de una contratista, antes de la charla pre-tarea, sin bloquear el permiso de trabajo."
@@ -69,17 +70,17 @@ Ramiro Quiroga, Andes Servicios Petroleros, izaje con grúa. Un toque en `Empeza
 
 La IA no pone la nota. El código corrige, calcula el porcentaje y pinta el semáforo. Cada pregunta es correcta o incorrecta. El resultado se puede repetir.
 
-La IA hace tres trabajos:
+La IA hace tres trabajos, y ninguno es la nota:
 
 | Momento | Qué escribe | Qué no hace |
 |---|---|---|
-| Mientras el operario lee los riesgos | Preguntas de opción múltiple o sí/no, atadas a un riesgo del ATS. Más preguntas si el riesgo es de criticidad alta. | No manda la respuesta correcta al teléfono. |
-| Al cerrar el quiz | Un texto corto, en tono de cuadrilla, sobre los riesgos que falló. | No inventa el puntaje. |
+| Antes de la demo, con `npm run draft` | 15 a 20 borradores por tarea, a partir del ATS, con la línea de origen en `fuenteAts`. Quedan en el banco con estado `draft`. | No entran al quiz hasta que HSE SME las aprueba en `/sme`. |
+| Al cerrar el quiz | Un texto corto, en tono de cuadrilla, sobre los riesgos que falló. Llega en `GET /api/result/:quizId/feedback`, después del puntaje. | No inventa el puntaje ni frena la pantalla de resultado. |
 | En el reporte de la contratista | La recomendación de capacitación, a partir de promedios que el código ya calculó. | No recibe las respuestas crudas para "sacar la cuenta". |
 
-Si el modelo no responde, tarda más de 60 segundos o devuelve JSON inválido, el servidor reintenta una vez y sigue con el banco de preguntas de ese ATS. El operario igual termina el recorrido. El reporte igual muestra los números. El texto de la IA queda marcado como no disponible.
+El quiz elige 2 o 3 preguntas `approved`. Si hay alguna crítica, entra al menos una. Los borradores y las rechazadas no salen. Si el modelo no responde, tarda más de 8 segundos o devuelve JSON inválido, no hay reintento: el feedback y la recomendación del reporte usan un texto fijo en español, según el color en el caso del feedback. El operario igual ve el puntaje. El reporte igual muestra los números.
 
-En la prueba local del izaje, el 9/12, la generación validada tardó 12,6 segundos y el feedback 1,4 segundos. Por eso las preguntas se piden mientras se leen los riesgos, no al apretar "empezar".
+Los borradores de las tres tareas de la demo ya están en el banco, así que la sala no depende de la velocidad del modelo para armar preguntas.
 
 ```mermaid
 flowchart LR
@@ -128,7 +129,7 @@ Tareas de la demo, todas ficticias, con jerga de locación:
 - `izaje-con-grua`
 - `trabajo-en-caliente`
 
-Cada riesgo tiene un link de estudio a material público de la SRT o de Argentina.gob.ar. Esos links se verifican por HTTP al cargar el contenido.
+Cada riesgo tiene un link de estudio a material público de la SRT o de Argentina.gob.ar. Al arrancar se verifican por HTTP. Si alguno falla, el servidor lo deja en un warning y sigue.
 
 ## Qué funciona y qué está simulado
 
@@ -142,7 +143,7 @@ Los números del reporte de Andes que se ven en pantalla salen de esa semilla m�
 
 - La nota no depende del modelo. Una opción es correcta o no.
 - Una pregunta con un riesgo que no existe en el ATS se descarta.
-- Si la generación falla, entra el banco, que Gabriela puede revisar antes de la sala.
+- El quiz no usa una pregunta que HSE SME no haya aprobado. Si la generación de borradores falla, el banco que ya está en el repo alcanza para la demo.
 - El prompt pide una sola opción defendible como correcta. El servidor mezcla el orden, porque el modelo tendía a dejar la correcta en el mismo lugar.
 - El semáforo recomienda. Nadie pierde el permiso de trabajo por un rojo en la app.
 - En el piloto, el banco y las reglas del semáforo se validan con el supervisor de la contratista antes de usarlas con una cuadrilla.
@@ -158,7 +159,7 @@ Probado con tres ATS escritos para la demo y con el modelo local Qwen. Falta, en
 
 Lo que le pediríamos a una operadora: los ATS vigentes, los procedimientos de esas tareas y un referente HSE que marque las preguntas discutibles. A cambio, el reporte de brechas de esa cuadrilla.
 
-Más adelante, fuera de esta demo: generar las preguntas desde la documentación interna y citar la fuente, y verificar la identidad de quien responde. La voz (para contestar sin tipear y para dificultar la búsqueda en otro chat) queda como extra si sobra el día.
+En esta demo la fuente citada es una línea del ATS (un paso, un control o la descripción del riesgo). Más adelante: generar las preguntas desde la documentación interna de la operadora, y verificar la identidad de quien responde. La voz (para contestar sin tipear y para dificultar la búsqueda en otro chat) queda como extra.
 
 ## Preguntas del jurado
 
@@ -171,10 +172,10 @@ Funciona el recorrido en el teléfono contra el modelo local. Están simulados l
 Hoy, de tres ATS ficticios y de un banco escrito para la demo, más lo que se responde en la sala. A una operadora le pediríamos sus ATS y procedimientos.
 
 **¿Y si la IA se equivoca?**  
-El código pone la nota. Si el modelo no responde, se usa el banco. La app no frena el trabajo.
+El código pone la nota con las preguntas que HSE SME aprobó. Si el modelo no responde, el puntaje igual aparece y el texto pasa a uno fijo. La app no frena el trabajo.
 
 **¿La IA es central?**  
-Sin IA, el banco alcanza para una demo fija. No alcanza para hacer una pregunta distinta cada vez que cambia el ATS, ni para redactar el feedback y la capacitación sobre los números de esa cuadrilla. Eso es lo que el modelo hace en 12,6 segundos mientras el operario lee.
+Sin IA, el banco aprobado alcanza para el quiz. La IA propone borradores antes de la sala, y redacta el feedback y la capacitación sobre los números de esa cuadrilla. HSE SME decide qué pregunta llega al operario.
 
 **¿Quién lo adopta?**  
 Lo usa el operario antes de la tarea. Lo compra la contratista, que es quien capacita, o la operadora que quiere ver el hueco de las empresas que entran al yacimiento.

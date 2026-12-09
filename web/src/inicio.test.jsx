@@ -13,6 +13,8 @@ describe("Inicio", () => {
         onRole={() => undefined}
         onRetry={() => undefined}
         onContinue={() => undefined}
+        demoOperario=""
+        onDemo={() => undefined}
       />,
     );
 
@@ -34,6 +36,8 @@ describe("Inicio", () => {
         onRole={() => undefined}
         onRetry={() => undefined}
         onContinue={() => undefined}
+        demoOperario=""
+        onDemo={() => undefined}
       />,
     );
 
@@ -47,7 +51,7 @@ describe("Reporte", () => {
     globalThis.window = { location: { search: "" } };
     const html = renderToStaticMarkup(<Reporte role="worker" onRole={() => undefined} />);
 
-    expect(html).toContain("El reporte de la cuadrilla lo ve el referente HSE.");
+    expect(html).toContain("El reporte de la cuadrilla lo ve HSE SME.");
     expect(html).not.toContain("Operarios");
   });
 });

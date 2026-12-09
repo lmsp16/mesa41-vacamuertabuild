@@ -15,6 +15,19 @@ export async function apiGet(path) {
   return body;
 }
 
+export async function apiPatch(path, payload) {
+  const response = await fetch(path, {
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const body = await readBody(response);
+  if (!response.ok) {
+    throw new Error(body.error ?? "No se pudo completar la acción.");
+  }
+  return body;
+}
+
 export async function apiPost(path, payload) {
   const response = await fetch(path, {
     method: "POST",

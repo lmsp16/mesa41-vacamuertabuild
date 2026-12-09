@@ -172,10 +172,14 @@ describe("quiz", () => {
       });
     }
     const result = await request(app).get(`/api/result/${started.body.quizId}`);
+    expect(result.body.feedback).toBeNull();
+    expect(seen).toHaveLength(0);
+    const feedback = await request(app).get(`/api/result/${started.body.quizId}/feedback`);
+    expect(feedback.status).toBe(200);
     expect(seen).toHaveLength(1);
     expect(seen[0].puntaje).toBe(result.body.puntaje);
     expect(Array.isArray(seen[0].riesgosFallados)).toBe(true);
     expect(JSON.stringify(seen[0])).not.toContain("opcion");
-    expect(result.body.feedback).toBe("Repasemos juntos lo que falló, sin frenar la tarea.");
+    expect(feedback.body.texto).toBe("Repasemos juntos lo que falló, sin frenar la tarea.");
   });
 });

@@ -71,12 +71,12 @@ describe("ATS y banco", () => {
       expect(ats).toBeTruthy();
       const riskIds = new Set(ats.riesgos.map((riesgo) => riesgo.id));
 
-      expect(bank.preguntas.length).toBeGreaterThanOrEqual(6);
-      expect(bank.preguntas.length).toBeLessThanOrEqual(8);
+      expect(bank.preguntas.filter((pregunta) => pregunta.status === "approved").length).toBeGreaterThanOrEqual(6);
 
       for (const pregunta of bank.preguntas) {
         expect(riskIds.has(pregunta.riesgoId)).toBe(true);
         expect(pregunta.opciones.filter((opcion) => opcion.correcta)).toHaveLength(1);
+        expect(pregunta.fuenteAts.length).toBeGreaterThan(0);
       }
     }
   });

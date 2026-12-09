@@ -26,7 +26,35 @@ export function cloneQuestion(question) {
       texto: opcion.texto,
       correcta: opcion.correcta,
     })),
+    status: question.status,
+    critica: question.critica === true,
+    fuenteAts: typeof question.fuenteAts === "string" ? question.fuenteAts : "",
   };
+}
+
+export function pickApprovedQuestions(questions, random) {
+  const approved = questions.filter((question) => question.status === "approved");
+  if (approved.length < 2) {
+    return [];
+  }
+  const count = Math.min(3, approved.length);
+  const criticas = approved.filter((question) => question.critica === true);
+  const picked = [];
+  if (criticas.length > 0) {
+    const index = Math.floor(random() * criticas.length);
+    picked.push(criticas[index]);
+  }
+  const rest = shuffle(
+    approved.filter((question) => picked.every((item) => item.id !== question.id)),
+    random,
+  );
+  for (const question of rest) {
+    if (picked.length === count) {
+      break;
+    }
+    picked.push(question);
+  }
+  return shuffle(picked, random);
 }
 
 export function withShuffledOptions(question, random) {
@@ -75,6 +103,7 @@ export function presentResult(result, tasks) {
       nombre: riesgo ? riesgo.nombre : row.riesgoId,
       criticidad: riesgo ? riesgo.criticidad : "baja",
       recurso: riesgo ? riesgo.recurso : null,
+      fuentes: Array.isArray(row.fuentes) ? row.fuentes : [],
     };
   });
   return {

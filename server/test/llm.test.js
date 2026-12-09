@@ -112,7 +112,7 @@ describe("generateQuestions", () => {
       choices: [{ message: { content: JSON.stringify({ preguntas: "no" }) } }],
     }));
     const result = await service(client).generateQuestions(ats, bank);
-    expect(client.calls).toHaveLength(2);
+    expect(client.calls).toHaveLength(1);
     expect(result.source).toBe("bank");
     expect(result.validated).toBe(false);
     expect(result.questions.map((question) => question.id)).toEqual(["bank-1", "bank-2", "bank-3"]);
@@ -125,7 +125,7 @@ describe("generateQuestions", () => {
       throw error;
     });
     const result = await service(client).generateQuestions(ats, bank);
-    expect(client.calls).toHaveLength(2);
+    expect(client.calls).toHaveLength(1);
     expect(result.source).toBe("bank");
     expect(result.errorName).toBe("APIConnectionTimeoutError");
     expect(result.questions.map((question) => question.id)).toEqual(["bank-1", "bank-2", "bank-3"]);

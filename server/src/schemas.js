@@ -73,11 +73,38 @@ export const questionSchema = z
     enunciado: z.string().min(1),
     opciones: z.array(opcionSchema).min(2).max(4),
     explicacion: z.string().min(1),
+    status: z.enum(["draft", "approved", "rejected"]),
+    critica: z.boolean(),
+    fuenteAts: z.string().min(1).max(400),
   })
   .strict()
   .superRefine(oneCorrectOption);
 
-export const bankSchema = z.array(questionSchema).min(6).max(8);
+export const bankSchema = z.array(questionSchema).min(1);
+
+export const smePatchSchema = z
+  .object({
+    status: z.enum(["draft", "approved", "rejected"]).optional(),
+    critica: z.boolean().optional(),
+    enunciado: z.string().min(1).max(600).optional(),
+    explicacion: z.string().min(1).max(800).optional(),
+    opciones: z.array(opcionSchema).min(2).max(4).optional(),
+  })
+  .strict()
+  .refine((value) => Object.keys(value).length > 0, { message: "Sin cambios." });
+
+const draftQuestionObject = z
+  .object({
+    riesgoId: z.string().min(1),
+    enunciado: z.string().min(1),
+    explicacion: z.string().min(1),
+    fuenteAts: z.string().min(1).max(400),
+    critica: z.boolean(),
+    opciones: z.array(opcionSchema).min(2).max(4),
+  })
+  .strict();
+
+export const draftQuestionSchema = draftQuestionObject.superRefine(oneCorrectOption);
 
 const generatedOptionSchema = z.object({
   id: z.string().min(1),
@@ -130,6 +157,7 @@ export const storedRiskSchema = z.object({
   aciertos: z.number().int().nonnegative(),
   total: z.number().int().positive(),
   fallado: z.boolean(),
+  fuentes: z.array(z.string().min(1).max(400)).max(8).optional(),
 });
 
 export const storedResultSchema = z.object({
